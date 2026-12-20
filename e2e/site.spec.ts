@@ -401,15 +401,34 @@ for (const { lang, home, imprint, privacy, security } of LANGS) {
       await expect(slider).toHaveValue("51");
       await expect(section.locator("figure [aria-hidden] input, figure [aria-hidden] a, figure [aria-hidden] button")).toHaveCount(0);
 
-      // The published post shows on the live intranet.
-      await section.locator("figure").nth(1).scrollIntoViewIfNeeded();
-      await expect(section.getByText(lang === "de" ? "Grippeimpfung im Haus ab 3. November" : "Flu jabs on site from 3 November")).toHaveCount(2);
-
       // One offer: the hero's free-task subject, marked Intranet.
       const subject = encodeURIComponent(lang === "de" ? "Kleine Aufgabe gratis – Intranet" : "Free small task – Intranet");
       await expect(section.locator(`a[href^="mailto:contact@coditu.com?subject=${subject}&"]`)).toHaveText(
         lang === "de" ? "Webpart kostenlos neu gestalten lassen" : "Get one web part redesigned free",
       );
+
+      // The steps moved to the web parts page; the link lands on them.
+      await section.getByRole("link", { name: lang === "de" ? "So läuft es ab" : "How it works" }).click();
+      await expect(page).toHaveURL(new RegExp(`${LANDING_PAGES[0].slug[lang]}#`));
+      await expect(page.locator("#steps-title")).toBeInViewport();
+    });
+
+    test("web parts page: the steps, the news desk and the project that left the home page", async ({ page }) => {
+      await page.goto(`/${lang}/services/${LANDING_PAGES[0].slug[lang]}`);
+      await expect(page.locator('section[aria-labelledby="steps-title"] li')).toHaveCount(3);
+
+      // The published post shows on the live intranet.
+      const desk = page.locator('section[aria-labelledby="news-desk-title"]');
+      await desk.scrollIntoViewIfNeeded();
+      await expect(desk.getByText(lang === "de" ? "Grippeimpfung im Haus ab 3. November" : "Flu jabs on site from 3 November")).toHaveCount(2);
+      await expect(desk.locator("figcaption .sr-only")).not.toBeEmpty();
+
+      await expect(page.locator("#project-title")).toBeVisible();
+      for (const colorScheme of ["light", "dark"] as const) {
+        await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+        await page.reload();
+        expect(await audit(page), colorScheme).toEqual([]);
+      }
     });
 
     test("compare-slider: demonstrates itself once on view, then settles back and hints at the drag", async ({ page }) => {
@@ -443,17 +462,24 @@ for (const { lang, home, imprint, privacy, security } of LANGS) {
       await expect(section.getByText(/6\+/)).toBeVisible();
     });
 
-    test("reference: the section has its language's id", async ({ page }) => {
+    test("reference: follows services, at most three cards without links, two smaller projects", async ({ page }) => {
       await page.goto(home);
-      const id = await page.locator('section[aria-labelledby="reference-title"]').getAttribute("id");
-      expect(id).toBe(lang === "de" ? "referenz" : "reference");
+      const section = page.locator('section[aria-labelledby="reference-title"]');
+      await expect(section).toHaveId(lang === "de" ? "referenz" : "reference");
+      await expect(page.locator('section[aria-labelledby="services-title"] + section')).toHaveId(/^refer/);
+      await expect(section.locator("h3 + p")).toHaveCount(3);
+      await expect(section.locator("h4")).toHaveCount(2);
+      // No project page is approved by the client yet.
+      await expect(section.locator("a")).toHaveCount(0);
+      // And no testimonial without a real quote.
+      await expect(page.locator("blockquote")).toHaveCount(0);
     });
 
     test("security: three lines at home, the four points on their own page", async ({ page }) => {
       await page.goto(home);
       const section = page.locator('section[aria-labelledby="security-title"]');
       expect(await section.getAttribute("id")).toBe(lang === "de" ? "sicherheit" : "security");
-      await expect(page.locator('section[aria-labelledby="reference-title"] + section')).toHaveId(/^(sicherheit|security)$/);
+      await expect(page.locator('section[aria-labelledby="process-title"] + section')).toHaveId(/^(sicherheit|security)$/);
       await expect(section.locator("li")).toHaveCount(3);
       await section.getByRole("link").click();
       await expect(page).toHaveURL(new RegExp(`${security}$`));
@@ -464,7 +490,7 @@ for (const { lang, home, imprint, privacy, security } of LANGS) {
     });
 
     for (const entry of LANDING_PAGES) {
-      test(`keyword landing page: ${entry.title.en} — three points, two real proof stats, a priced CTA`, async ({ page }) => {
+      test(`keyword landing page: ${entry.title.en} — three points, real proof stats, a priced CTA`, async ({ page }) => {
         await page.goto(`/${lang}/services/${entry.slug[lang]}`);
         await expect(page.locator("h1")).toHaveText(entry.title[lang]);
 
@@ -472,7 +498,7 @@ for (const { lang, home, imprint, privacy, security } of LANGS) {
         await expect(points).toHaveCount(3);
 
         const proof = page.locator("main ul").nth(1).locator("li");
-        await expect(proof).toHaveCount(2);
+        await expect(proof).toHaveCount(entry === LANDING_PAGES[0] ? 4 : 2);
         await expect(proof.nth(0)).toContainText("40");
 
         const subject = encodeURIComponent(entry.subject[lang]);

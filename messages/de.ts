@@ -340,6 +340,7 @@ const de = {
     },
     /** Staff publish a post in the admin; it appears on the intranet next to it. */
     admin: {
+      title: "So pflegt Ihr Team die News",
       app: "News-Redaktion",
       login: "Microsoft",
       initials: "LK",
@@ -367,6 +368,8 @@ const de = {
       { title: "Gleicher Login, gleiche Rechte", text: "Ihr Team meldet sich mit dem Microsoft-Konto an. Wer was bearbeiten darf, regeln Ihre Gruppen." },
       { title: "Keine Migration nötig", text: "Ihre Inhalte bleiben, wo sie sind. Wir erneuern die Oberfläche." },
     ],
+    /** The steps are on the web parts service page; this id is the link target. */
+    stepsId: "ablauf",
     stepsTitle: "So läuft es ab",
     steps: [
       { title: "Screenshot schicken", text: "Ein Bild von einem alten Webpart genügt für den Anfang." },
@@ -476,12 +479,66 @@ const de = {
   },
 
   /**
-   * Our work: one case study, then two smaller projects. The client stays
-   * anonymous — no name, no logo, no screenshot of theirs. Every number is
+   * Our projects on the home page: up to three cards, key fact first, then two
+   * smaller projects. Only facts already public on this site and no links until
+   * the client has approved the project pages.
+   */
+  referenceSection: {
+    title: "Aus unseren Projekten",
+    intro:
+      "Für eine Organisation in Deutschland bauen und betreuen wir das SharePoint-Intranet. Seit fast einem Jahr, in wöchentlichen Sprints.",
+    cards: [
+      {
+        kind: "SharePoint-Intranet",
+        fact: `${N.webPartsAndExtensions} Webparts & Erweiterungen`,
+        text: "Bausteine für News, Navigation, Suche, Personen und Umfragen.",
+      },
+      {
+        kind: "News-Redaktion",
+        fact: "Schreiben, veröffentlichen, im Intranet sehen",
+        text: "Eine App für die Redaktion, mit Entwurf, Bereich und Microsoft-Login.",
+      },
+      {
+        kind: "Redaktionskalender",
+        fact: "Alle Kanäle einer Woche auf einen Blick",
+        text: "Jeder Beitrag zeigt Bereich, Status und die zuständige Person.",
+      },
+    ],
+    moreTitle: "Weitere Projekte",
+    /**
+     * Real projects, public/work/thumbs/<slug>.webp. `line` says only what the
+     * screenshot shows.
+     * TODO(team): NVRMiss — stack, public link and status (live or beta) are
+     * not written down anywhere. Add them once confirmed.
+     * TODO(team): Nile Atelier — docs/00-CONTEXT.md calls it a "partner portal"
+     * (partner onboarding, document routing), but the screenshot is a fashion
+     * label's website. Confirm which, plus stack and public link.
+     */
+    projects: [
+      {
+        slug: "nvrmiss",
+        name: "NVRMiss",
+        kind: "Produktseite",
+        line: "Produktseite für eine B2B-Software für Servicebetriebe: Funktionen, Ablauf, Preise, FAQ.",
+        alt: "Startseite von NVRMiss",
+      },
+      {
+        slug: "nile-atelier",
+        name: "Nile Atelier",
+        kind: "Website",
+        line: "Website für eine ägyptische Modemarke, mit Kollektion und Journal.",
+        alt: "Startseite von Nile Atelier",
+      },
+    ],
+  },
+
+  /**
+   * The intranet project in full, on the web parts service page. The client
+   * stays anonymous — no name, no logo, no screenshot of theirs. Every number is
    * real data from that project; add none. The page drawing is our own,
    * marked „Beispiel“, and shows kinds of web parts, not the client's content.
    */
-  referenceSection: {
+  intranetProject: {
     title: "Ein Intranet, Woche für Woche gebaut",
     intro:
       "Für eine Organisation in Deutschland bauen und betreuen wir das SharePoint-Intranet. Seit fast einem Jahr, in wöchentlichen Sprints.",
@@ -491,7 +548,6 @@ const de = {
       { label: "Zeitraum", value: "Fast ein Jahr · wöchentliche Sprints" },
     ],
     footer: ["Kunde anonym", "Abbildung beispielhaft"],
-    factsLabel: "Aus dem Projekt",
     facts: [
       { value: N.webPartsAndExtensions, text: "Webparts und Erweiterungen für eine Organisation" },
       { value: `${N.webPartHours} Std.`, text: `für einen neuen Webpart, meist ${N.webPartDays} Tage` },
@@ -522,33 +578,14 @@ const de = {
         events: "Kalender",
       },
     },
-    moreTitle: "Weitere Projekte",
-    /**
-     * Real projects, public/work/thumbs/<slug>.webp. `line` says only what the
-     * screenshot shows.
-     * TODO(team): NVRMiss — stack, public link and status (live or beta) are
-     * not written down anywhere. Add them once confirmed.
-     * TODO(team): Nile Atelier — docs/00-CONTEXT.md calls it a "partner portal"
-     * (partner onboarding, document routing), but the screenshot is a fashion
-     * label's website. Confirm which, plus stack and public link.
-     */
-    projects: [
-      {
-        slug: "nvrmiss",
-        name: "NVRMiss",
-        kind: "Produktseite",
-        line: "Produktseite für eine B2B-Software für Servicebetriebe: Funktionen, Ablauf, Preise, FAQ.",
-        alt: "Startseite von NVRMiss",
-      },
-      {
-        slug: "nile-atelier",
-        name: "Nile Atelier",
-        kind: "Website",
-        line: "Website für eine ägyptische Modemarke, mit Kollektion und Journal.",
-        alt: "Startseite von Nile Atelier",
-      },
-    ],
   },
+
+  /**
+   * A client's own words (components/site/testimonial.tsx). Stays `null`, and the
+   * home page shows nothing, until there is a real quote the client approved.
+   * `from` never names the client, e.g. „Projektleitung, eine Organisation in Deutschland“.
+   */
+  testimonial: null as { quote: string; from: string } | null,
 
   /** Labels for confirmed client results (components/site/client-results.tsx). */
   clientResults: {

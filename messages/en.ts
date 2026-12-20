@@ -273,6 +273,7 @@ const en: Messages = {
       more: "All news",
     },
     admin: {
+      title: "How your team keeps the news up to date",
       app: "News desk",
       login: "Microsoft",
       initials: "LK",
@@ -300,6 +301,8 @@ const en: Messages = {
       { title: "Same login & permissions", text: "Your team signs in with their Microsoft account. Your groups decide who may edit what." },
       { title: "Nothing to migrate", text: "Your content stays where it is. We renew the interface." },
     ],
+    /** The steps are on the web parts service page; this id is the link target. */
+    stepsId: "how-it-works",
     stepsTitle: "How it works",
     steps: [
       { title: "Send a screenshot", text: "A picture of one old web part is enough to start." },
@@ -397,6 +400,47 @@ const en: Messages = {
   },
 
   referenceSection: {
+    title: "From our projects",
+    intro:
+      "For an organisation in Germany we build and maintain its SharePoint intranet. For almost a year, in weekly sprints.",
+    cards: [
+      {
+        kind: "SharePoint intranet",
+        fact: `${N.webPartsAndExtensions} web parts & extensions`,
+        text: "Building blocks for news, navigation, search, people and polls.",
+      },
+      {
+        kind: "News desk",
+        fact: "Write, publish, see it on the intranet",
+        text: "An app for the editorial team, with drafts, areas and Microsoft sign-in.",
+      },
+      {
+        kind: "Editorial calendar",
+        fact: "Every channel of the week at a glance",
+        text: "Each post shows its area, its status and who is responsible.",
+      },
+    ],
+    moreTitle: "More projects",
+    // TODO(team): see messages/de.ts — NVRMiss and Nile Atelier details to confirm.
+    projects: [
+      {
+        slug: "nvrmiss",
+        name: "NVRMiss",
+        kind: "Product site",
+        line: "Product site for B2B software for service businesses: features, how it works, pricing, FAQ.",
+        alt: "NVRMiss home page",
+      },
+      {
+        slug: "nile-atelier",
+        name: "Nile Atelier",
+        kind: "Website",
+        line: "Website for an Egyptian fashion label, with collection and journal.",
+        alt: "Nile Atelier home page",
+      },
+    ],
+  },
+
+  intranetProject: {
     title: "One intranet, built week by week",
     intro:
       "For an organisation in Germany we build and maintain its SharePoint intranet. For almost a year, in weekly sprints.",
@@ -406,7 +450,6 @@ const en: Messages = {
       { label: "Period", value: "Almost a year · weekly sprints" },
     ],
     footer: ["Client anonymous", "Illustration only"],
-    factsLabel: "From the project",
     facts: [
       { value: N.webPartsAndExtensions, text: "web parts and extensions for one organisation" },
       { value: `${N.webPartHours} h`, text: `for a new web part, mostly ${N.webPartDays} days` },
@@ -436,29 +479,10 @@ const en: Messages = {
         events: "Calendar",
       },
     },
-    moreTitle: "More projects",
-    // TODO(team): see messages/de.ts — NVRMiss and Nile Atelier details to confirm.
-    projects: [
-      {
-        slug: "nvrmiss",
-        name: "NVRMiss",
-        kind: "Product site",
-        line: "Product site for B2B software for service businesses: features, how it works, pricing, FAQ.",
-        alt: "NVRMiss home page",
-      },
-      {
-        slug: "nile-atelier",
-        name: "Nile Atelier",
-        kind: "Website",
-        line: "Website for an Egyptian fashion label, with collection and journal.",
-        alt: "Nile Atelier home page",
-      },
-    ],
   },
 
-  // See docs/02-POSITIONING.md "DSGVO and security claims" for what is
-  // confirmed. A fifth point was cut rather than published unconfirmed —
-  // add it back once the team confirms it.
+  testimonial: null,
+
   clientResults: {
     title: "Results",
     before: "Before",
@@ -466,6 +490,9 @@ const en: Messages = {
     method: "How we calculated this",
   },
 
+  // See docs/02-POSITIONING.md "DSGVO and security claims" for what is
+  // confirmed. A fifth point was cut rather than published unconfirmed —
+  // add it back once the team confirms it.
   securitySection: {
     title: "What happens to your data",
     intro: "How we handle your data, your access and your code.",

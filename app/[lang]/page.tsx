@@ -10,6 +10,7 @@ import { Process } from "@/components/site/process";
 import { Reference } from "@/components/site/reference";
 import { Security } from "@/components/site/security";
 import { Services } from "@/components/site/services";
+import { Testimonial } from "@/components/site/testimonial";
 import { getMessages, hasLocale, pages } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -34,8 +35,9 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       <Hero locale={lang} />
       <Intranet locale={lang} />
       <Services locale={lang} />
-      <Process locale={lang} />
       <Reference locale={lang} />
+      <Process locale={lang} />
+      <Testimonial testimonial={getMessages(lang).testimonial} />
       <Security locale={lang} />
       <Faq locale={lang} />
       <Contact locale={lang} />
