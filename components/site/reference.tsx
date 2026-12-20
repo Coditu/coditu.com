@@ -61,7 +61,7 @@ export function Reference({ locale }: { locale: Locale }) {
           </ul>
 
           <div className="mt-12 grid gap-12 lg:grid-cols-12">
-            <div className="flex flex-col gap-8 lg:col-span-5">
+            <div className="flex min-w-0 flex-col gap-8 lg:col-span-5">
               {r.built.map((group) => (
                 <div key={group.title}>
                   <h3 className="text-h3">{group.title}</h3>
@@ -78,7 +78,7 @@ export function Reference({ locale }: { locale: Locale }) {
                 </div>
               ))}
             </div>
-            <div className="lg:col-span-7">
+            <div className="min-w-0 lg:col-span-7">
               <IntranetPage page={r.page} />
             </div>
           </div>
