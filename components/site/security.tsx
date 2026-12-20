@@ -1,11 +1,12 @@
-import { Database, FolderGit2, KeyRound, LockKeyhole } from "lucide-react";
+import { Check, Database, FolderGit2, KeyRound, LockKeyhole } from "lucide-react";
 
 import { Connector } from "@/components/blueprint/connector";
+import { ButtonLink, textLink } from "@/components/ui/button";
 import { Tag } from "@/components/ui/tag";
-import { getMessages, type Locale } from "@/lib/i18n";
+import { getMessages, pages, sectionHref, type Locale } from "@/lib/i18n";
+import { cn } from "@/lib/utils";
 
 import { Container } from "./container";
-import { SectionHeader } from "./section-header";
 
 type S = ReturnType<typeof getMessages>["securitySection"];
 
@@ -20,14 +21,44 @@ type S = ReturnType<typeof getMessages>["securitySection"];
  */
 const POINT_ICONS = [Database, KeyRound, FolderGit2, LockKeyhole];
 
-/**
- * Security & data: the points as feature items, next to our own drawing of
- * the client's tenant with our work inside it. Spec: page-sections.md
- * (section header, feature item), blueprint-motifs.md (connector, „Beispiel“).
- */
+/** The short block on the home page: three lines and the way to the full page. */
 export function Security({ locale }: { locale: Locale }) {
   const t = getMessages(locale);
   const s = t.securitySection;
+
+  return (
+    <section id={t.anchors.security} aria-labelledby="security-title" className="py-16 md:py-24">
+      <Container>
+        <div className="grid gap-6 lg:grid-cols-12">
+          <h2 id="security-title" className="max-w-[18ch] text-h2 lg:col-span-5">
+            {s.title}
+          </h2>
+          <div className="lg:col-span-7">
+            <ul className="border-b border-line">
+              {s.short.map((line) => (
+                <li key={line} className="flex items-start gap-3 border-t border-line py-3 text-[16px] leading-snug font-semibold">
+                  <Check aria-hidden="true" className="mt-0.5 size-5 flex-none text-blueprint" strokeWidth={1.5} />
+                  {line}
+                </li>
+              ))}
+            </ul>
+            <a href={pages.security[locale]} className={cn(textLink, "mt-3")}>
+              {s.more}
+            </a>
+          </div>
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+/**
+ * The full page: the points as feature items, next to our own drawing of the
+ * client's tenant with our work inside it. Spec: page-sections.md (section
+ * header, feature item), blueprint-motifs.md (connector, „Beispiel“).
+ */
+export function SecurityDetails({ locale }: { locale: Locale }) {
+  const s = getMessages(locale).securitySection;
   if (process.env.NODE_ENV !== "production" && s.points.length !== POINT_ICONS.length) {
     throw new Error(
       `Security: securitySection.points has ${s.points.length} entries but POINT_ICONS has ${POINT_ICONS.length} — keep them in sync.`
@@ -35,38 +66,36 @@ export function Security({ locale }: { locale: Locale }) {
   }
 
   return (
-    <section id={t.anchors.security} aria-labelledby="security-title" className="py-16 md:py-24">
-      <Container>
-        <SectionHeader title={s.title} intro={s.intro} headingId="security-title" />
-        <div className="mt-12 grid gap-12 lg:grid-cols-12">
-          <ul className="lg:col-span-7">
-            {s.points.map((point, i) => {
-              const Icon = POINT_ICONS[i];
-              return (
-                <li
-                  key={point.title}
-                  data-reveal="section"
-                  data-reveal-on-view
-                  style={{ animationDelay: `${i * 80}ms` }}
-                  className="flex items-start gap-4 border-t border-ink py-5"
-                >
-                  <span className="inline-flex size-[46px] flex-none items-center justify-center border border-blueprint text-blueprint">
-                    <Icon aria-hidden="true" className="size-6" strokeWidth={1.4} />
-                  </span>
-                  <div>
-                    <h3 className="text-[18px] leading-snug font-bold">{point.title}</h3>
-                    <p className="mt-1.5 max-w-[56ch] text-[15px] leading-normal text-ink-muted">{point.text}</p>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-          <div className="lg:col-span-5">
-            <Tenant tenant={s.tenant} />
-          </div>
+    <Container className="py-16 md:py-24">
+      <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+        <h1 className="text-h1 lg:col-span-7">{s.title}</h1>
+        <p className="max-w-[46ch] text-lead text-ink-muted lg:col-span-5">{s.intro}</p>
+      </div>
+      <div className="mt-12 grid gap-12 lg:grid-cols-12">
+        <ul className="lg:col-span-7">
+          {s.points.map((point, i) => {
+            const Icon = POINT_ICONS[i];
+            return (
+              <li key={point.title} className="flex items-start gap-4 border-t border-ink py-5">
+                <span className="inline-flex size-[46px] flex-none items-center justify-center border border-blueprint text-blueprint">
+                  <Icon aria-hidden="true" className="size-6" strokeWidth={1.4} />
+                </span>
+                <div>
+                  <h2 className="text-[18px] leading-snug font-bold">{point.title}</h2>
+                  <p className="mt-1.5 max-w-[56ch] text-[15px] leading-normal text-ink-muted">{point.text}</p>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+        <div className="lg:col-span-5">
+          <Tenant tenant={s.tenant} />
         </div>
-      </Container>
-    </section>
+      </div>
+      <ButtonLink href={sectionHref(locale, "contact")} variant="cta" className="mt-10">
+        {s.cta}
+      </ButtonLink>
+    </Container>
   );
 }
 

@@ -18,4 +18,5 @@ export const pages = {
   home: { de: "/de", en: "/en" },
   imprint: { de: "/de/impressum", en: "/en/legal-notice" },
   privacy: { de: "/de/datenschutz", en: "/en/privacy" },
+  security: { de: "/de/sicherheit", en: "/en/security" },
 } as const satisfies Record<string, Record<Locale, string>>;

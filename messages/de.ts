@@ -562,14 +562,26 @@ const de = {
   },
 
   /**
-   * Security & data: four confirmed points and our own drawing of where the
-   * work lives. See docs/02-POSITIONING.md "DSGVO and security claims" for
+   * Security & data: `short` and `more` are the block on the home page, the rest
+   * is its own page (`pages.security`): four confirmed points and our own
+   * drawing of where the work lives. See docs/02-POSITIONING.md "DSGVO and security claims" for
    * what is confirmed. A fifth point was cut rather than published
    * unconfirmed — add it back once the team confirms it.
    */
   securitySection: {
     title: "Was mit Ihren Daten passiert",
     intro: "Wie wir mit Ihren Daten, Ihren Zugängen und Ihrem Code umgehen.",
+    meta: {
+      title: "Daten & Sicherheit",
+      description: "Wo Ihre Daten liegen, wer Zugriff hat und wem der Code gehört, wenn Coditu in Ihrem Microsoft 365 baut.",
+    },
+    short: [
+      "Ihre Daten bleiben in Ihrem Microsoft 365.",
+      "Wer was sehen darf, regeln Ihre eigenen Gruppen.",
+      "Code und Dokumentation bekommen Sie.",
+    ],
+    more: "Alles zu Daten und Sicherheit",
+    cta: "Anfrage senden",
     points: [
       {
         title: "Ihre Daten bleiben in Ihrem System",

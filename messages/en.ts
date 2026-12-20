@@ -472,6 +472,17 @@ const en: Messages = {
   securitySection: {
     title: "What happens to your data",
     intro: "How we handle your data, your access and your code.",
+    meta: {
+      title: "Data & security",
+      description: "Where your data lives, who has access and who gets the code when Coditu builds in your Microsoft 365.",
+    },
+    short: [
+      "Your data stays in your Microsoft 365.",
+      "Your own groups control who can see what.",
+      "You get the code and the documentation.",
+    ],
+    more: "Everything on data and security",
+    cta: "Send a request",
     points: [
       {
         title: "Your data stays in your system",

@@ -7,8 +7,8 @@ import { expect, test, type Page } from "@playwright/test";
  */
 
 const LANGS = [
-  { lang: "de", home: "/de", imprint: "/de/impressum", privacy: "/de/datenschutz" },
-  { lang: "en", home: "/en", imprint: "/en/legal-notice", privacy: "/en/privacy" },
+  { lang: "de", home: "/de", imprint: "/de/impressum", privacy: "/de/datenschutz", security: "/de/sicherheit" },
+  { lang: "en", home: "/en", imprint: "/en/legal-notice", privacy: "/en/privacy", security: "/en/security" },
 ] as const;
 
 /** Every keyword/regional landing page, by (de, en) slug — used for content checks below and
@@ -52,6 +52,7 @@ const HREFLANG_ROUTES = [
   { de: "/de", en: "/en" },
   { de: "/de/impressum", en: "/en/legal-notice" },
   { de: "/de/datenschutz", en: "/en/privacy" },
+  { de: "/de/sicherheit", en: "/en/security" },
   { de: BLOG_INDEX.de, en: BLOG_INDEX.en },
   ...LANDING_PAGES.map((page) => ({ de: `/de/services/${page.slug.de}`, en: `/en/services/${page.slug.en}` })),
 ] as const;
@@ -79,7 +80,7 @@ test("/ redirects to German", async ({ page }) => {
   await expect(page.locator("html")).toHaveAttribute("lang", "de");
 });
 
-for (const { lang, home, imprint, privacy } of LANGS) {
+for (const { lang, home, imprint, privacy, security } of LANGS) {
   test.describe(lang, () => {
     test("html lang, own title, hreflang with x-default → German", async ({ page }) => {
       await page.goto(home);
@@ -123,6 +124,7 @@ for (const { lang, home, imprint, privacy } of LANGS) {
         [home, other.home],
         [imprint, other.imprint],
         [privacy, other.privacy],
+        [security, other.security],
       ]) {
         await page.goto(from);
         await page.locator(`header a[hreflang="${other.lang}"]`).click();
@@ -131,7 +133,7 @@ for (const { lang, home, imprint, privacy } of LANGS) {
     });
 
     test("nothing invented, no old name, no old address", async ({ page }) => {
-      for (const path of [home, imprint, privacy]) {
+      for (const path of [home, imprint, privacy, security]) {
         await page.goto(path);
         const text = (await page.locator("body").innerText()).toLowerCase();
         // Retired locations; the team is in Berlin and Cairo (docs/00-CONTEXT.md).
@@ -148,7 +150,7 @@ for (const { lang, home, imprint, privacy } of LANGS) {
     test("axe finds nothing, light and dark", async ({ page }) => {
       for (const colorScheme of ["light", "dark"] as const) {
         await page.emulateMedia({ colorScheme });
-        for (const path of [home, imprint]) {
+        for (const path of [home, imprint, security]) {
           await page.goto(path);
           expect(await audit(page), `${path} ${colorScheme}`).toEqual([]);
         }
@@ -448,14 +450,18 @@ for (const { lang, home, imprint, privacy } of LANGS) {
       expect(id).toBe(lang === "de" ? "referenz" : "reference");
     });
 
-    test("security: follows the case study, four points", async ({ page }) => {
+    test("security: three lines at home, the four points on their own page", async ({ page }) => {
       await page.goto(home);
       const section = page.locator('section[aria-labelledby="security-title"]');
       expect(await section.getAttribute("id")).toBe(lang === "de" ? "sicherheit" : "security");
       await expect(page.locator('section[aria-labelledby="reference-title"] + section')).toHaveId(/^(sicherheit|security)$/);
+      await expect(section.locator("li")).toHaveCount(3);
+      await section.getByRole("link").click();
+      await expect(page).toHaveURL(new RegExp(`${security}$`));
+      await expect(page.locator("h1")).toHaveCount(1);
       // Four confirmed points, not five — see docs/02-POSITIONING.md: no AVV
       // claim ships until a template exists.
-      await expect(section.locator("h3")).toHaveCount(4);
+      await expect(page.locator("main h2")).toHaveCount(4);
     });
 
     for (const entry of LANDING_PAGES) {
@@ -637,10 +643,10 @@ test("the mobile menu opens, closes on Escape and on a link", async ({ page }) =
 
 test("sitemap lists both languages; unknown routes are 404", async ({ page }) => {
   const sitemap = await (await page.request.get("/sitemap.xml")).text();
-  for (const path of ["/de", "/en", "/de/impressum", "/en/legal-notice", "/de/datenschutz", "/en/privacy"]) {
+  for (const path of ["/de", "/en", "/de/impressum", "/en/legal-notice", "/de/datenschutz", "/en/privacy", "/de/sicherheit", "/en/security"]) {
     expect(sitemap).toContain(`${path}<`);
   }
-  for (const path of ["/fr", "/de/nope", "/en/impressum", "/app", "/login"]) {
+  for (const path of ["/fr", "/de/nope", "/en/impressum", "/en/sicherheit", "/app", "/login"]) {
     expect((await page.request.get(path)).status(), path).toBe(404);
   }
 });
