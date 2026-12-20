@@ -61,7 +61,7 @@ Sie müssen sich übrigens nicht für das eine oder das andere entscheiden. Auf 
 
 ## Beispiele aus unserer Arbeit
 
-Für eine Organisation haben wir rund 38 Webparts gebaut. Darunter sind eine Hauptnavigation, ein News Center, ein Organigramm, ein Personenverzeichnis, Jubiläen, Umfragen und ein Video-Karussell.
+Für eine Organisation haben wir 40 Webparts und Erweiterungen gebaut. Darunter sind eine Hauptnavigation, eine News-Übersicht, ein Organigramm, ein Personenverzeichnis, Jubiläen, Umfragen und ein Video-Karussell.
 
 Ein neuer Webpart braucht bei uns meist 5 bis 10 Stunden, also 1 bis 2 Arbeitstage. Die meisten Änderungen danach brauchen höchstens 2 Stunden. Wir arbeiten mit diesem Kunden seit fast einem Jahr in wöchentlichen Sprints.
 

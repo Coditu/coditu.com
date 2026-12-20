@@ -62,7 +62,7 @@ You don't have to choose one or the other, by the way. Standard and custom web p
 
 ## Examples from our work
 
-We have built around 38 web parts for one organisation. They include a main navigation, a news centre, an org chart, a people directory, work anniversaries, polls and a video carousel.
+We have built 40 web parts and extensions for one organisation. They include a main navigation, a news overview, an org chart, a people directory, work anniversaries, polls and a video carousel.
 
 A new web part usually takes us 5 to 10 hours, or 1 to 2 working days. Most changes after that take 2 hours or less. We have worked with this client in weekly sprints for almost a year.
 

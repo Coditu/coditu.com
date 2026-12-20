@@ -32,7 +32,7 @@ Sechs Fragen entscheiden über die Stunden. Die Tabelle zeigt, was eher wenig un
 | Rechte | Alle sehen dasselbe | Inhalte je nach Gruppe |
 | Sprachen | Eine Sprache | Mehrere Sprachen |
 
-Ein Hinweis-Banner mit festem Text liegt am unteren Ende. Ein News Center, das Beiträge aus mehreren Quellen filtert und je nach Gruppe anzeigt, am oberen.
+Ein Hinweis-Banner mit festem Text liegt am unteren Ende. Eine News-Übersicht, die Beiträge aus mehreren Quellen filtert und je nach Gruppe anzeigt, am oberen.
 
 ## Was zusätzlich Zeit kostet
 
@@ -48,7 +48,7 @@ Für SPFx-Webparts brauchen Sie keine zusätzliche Microsoft-Lizenz. Sie laufen 
 
 ## Unsere Zahlen
 
-Für eine Organisation haben wir rund 38 Webparts gebaut, in wöchentlichen Sprints seit fast einem Jahr. Daraus kommen diese Werte:
+Für eine Organisation haben wir 40 Webparts und Erweiterungen gebaut, in wöchentlichen Sprints seit fast einem Jahr. Daraus kommen diese Werte:
 
 - Ein neuer Webpart braucht meist 5 bis 10 Stunden.
 - Die meisten Änderungswünsche brauchen höchstens 2 Stunden.

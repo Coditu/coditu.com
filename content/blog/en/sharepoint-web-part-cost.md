@@ -49,7 +49,7 @@ SPFx web parts don't need an extra Microsoft licence. They run in your existing 
 
 ## Our numbers
 
-We have built around 38 web parts for one organisation, in weekly sprints for almost a year. These figures come from that work:
+We have built 40 web parts and extensions for one organisation, in weekly sprints for almost a year. These figures come from that work:
 
 - A new web part usually takes 5 to 10 hours.
 - Most change requests take 2 hours or less.

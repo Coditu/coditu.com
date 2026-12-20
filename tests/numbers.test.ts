@@ -21,12 +21,14 @@ describe("plain-text copies agree with lib/numbers.ts", () => {
   });
 
   it.each([
-    ["de", "Stunden", "Arbeitstage"],
-    ["en", "hours", "working days"],
-  ])("blog, %s: every range of hours or days is one of ours", (lang, hours, days) => {
+    ["de", "Stunden", "Arbeitstage", "Webparts"],
+    ["en", "hours", "working days", "web parts"],
+  ])("blog, %s: every range of hours or days and every web part count is one of ours", (lang, hours, days, webParts) => {
     const text = posts(lang);
     const ranges = (unit: string) => new Set([...text.matchAll(new RegExp(`(\\d+–\\d+) ${unit}`, "g"))].map((m) => m[1]));
     expect(ranges(hours)).toEqual(new Set([N.webPartHours, N.firstAppHours]));
     expect(ranges(days)).toEqual(new Set([N.webPartDays]));
+    const counts = new Set([...text.matchAll(new RegExp(`(\\d{2,}) ${webParts}`, "g"))].map((m) => m[1]));
+    expect(counts).toEqual(new Set([N.webPartsAndExtensions]));
   });
 });
