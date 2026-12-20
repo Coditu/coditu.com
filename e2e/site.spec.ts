@@ -340,7 +340,7 @@ for (const { lang, home, imprint, privacy, security } of LANGS) {
       // Scoped to the aria-hidden picture, not the real filter buttons —
       // both render area names as text.
       const picture = card.locator('[aria-hidden="true"]');
-      const otherArea = lang === "de" ? "Bildung" : "Education";
+      const otherArea = lang === "de" ? "Vertrieb" : "Sales";
       const otherEvent = picture.getByText(otherArea, { exact: true }).first();
       await expect(otherEvent.locator("xpath=ancestor::div[contains(@class,'opacity-30')][1]")).toHaveCount(1);
 

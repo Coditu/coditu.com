@@ -226,29 +226,29 @@ const de = {
       place: "Ort",
       events: [
         { date: "22.10.", title: "Teamtag Verwaltung", time: "09:00 – 12:00", area: "Verwaltung", place: "Raum 2.14" },
-        { date: "23.10.", title: "Infoabend Ausbildung", time: "17:30 – 19:00", area: "Bildung", place: "Aula" },
-        { date: "27.10.", title: "Erste-Hilfe-Kurs", time: "Ganztägig", area: "Pflege", place: "Haus B" },
+        { date: "23.10.", title: "Schulung neues Produkt", time: "13:30 – 15:00", area: "Vertrieb", place: "Raum 1.03" },
+        { date: "27.10.", title: "Erste-Hilfe-Kurs", time: "Ganztägig", area: "Produktion", place: "Halle 2" },
       ],
     },
     /** Mockup 02: the editorial planner. `channel` and `day` index the lists, `status` indexes `statuses`. */
     planner: {
       app: "Redaktionsplan",
       login: "Microsoft",
-      initials: "MB",
+      initials: "NS",
       today: "Heute",
       range: "19.–23. Okt. 2026",
       add: "Beitrag planen",
       days: ["Mo 19.", "Di 20.", "Mi 21.", "Do 22.", "Fr 23."],
-      channels: ["Veranstaltungen", "LinkedIn", "Instagram", "Newsletter"],
+      channels: ["Intranet", "LinkedIn", "Instagram", "Newsletter"],
       statuses: ["Geplant", "Entwurf", "Veröffentlicht"],
       entries: [
-        { channel: 0, day: 0, title: "Tag der offenen Tür", area: "Bildung", status: 2, editor: "Jonas B." },
-        { channel: 0, day: 3, title: "Erste-Hilfe-Kurs", area: "Pflege", status: 0, editor: "Jonas B." },
-        { channel: 1, day: 1, title: "Neue Kita eröffnet", area: "Jugend", status: 2, editor: "Lena K." },
-        { channel: 1, day: 3, title: "Wir suchen Pflegekräfte", area: "Pflege", status: 1, editor: "Mia B." },
-        { channel: 2, day: 0, title: "Ein Tag in Haus B", area: "Pflege", status: 2, editor: "Lena K." },
-        { channel: 2, day: 2, title: "Ausbildung in 60 Sekunden", area: "Bildung", status: 1, editor: "Jonas B." },
-        { channel: 3, day: 4, title: "Newsletter Oktober", area: "Verwaltung", status: 0, editor: "Mia B." },
+        { channel: 0, day: 0, title: "Tag der offenen Tür", area: "Vertrieb", status: 2, editor: "Paul W." },
+        { channel: 0, day: 3, title: "Erste-Hilfe-Kurs", area: "Produktion", status: 0, editor: "Paul W." },
+        { channel: 1, day: 1, title: "Neuer Standort eröffnet", area: "Vertrieb", status: 2, editor: "Tom R." },
+        { channel: 1, day: 3, title: "Wir suchen Verstärkung", area: "Personal", status: 1, editor: "Nora S." },
+        { channel: 2, day: 0, title: "Ein Tag in Halle 2", area: "Produktion", status: 2, editor: "Tom R." },
+        { channel: 2, day: 2, title: "Ausbildung in 60 Sekunden", area: "Personal", status: 1, editor: "Paul W." },
+        { channel: 3, day: 4, title: "Newsletter Oktober", area: "Verwaltung", status: 0, editor: "Nora S." },
       ],
     },
     /** Mockup 03: the NVRMiss home page, in our German rendering. */
@@ -277,8 +277,8 @@ const de = {
   /**
    * The intranet offer, our flagship: old SharePoint web parts redesigned, an
    * admin app for news, data stays in the client's Microsoft 365. Mockups are
-   * example data (no client, no real people), modelled on a news web part and
-   * news admin we really built. The CTA is the hero's free small task, with
+   * example data: no client, no real people, and no name, department or text
+   * taken from a client project. The CTA is the hero's free small task, with
    * the same subject plus „Intranet“: one offer, not two.
    */
   intranetSection: {
@@ -288,7 +288,7 @@ const de = {
     /** The three posts on the news page, before and after, and on the live intranet under the new one. */
     news: [
       {
-        title: "Neue Kantine in Haus B ab 2. November",
+        title: "Neue Kantine ab 2. November",
         area: "Verwaltung",
         date: "21.10.2026",
         by: "Kommunikation",
@@ -296,9 +296,9 @@ const de = {
       },
       {
         title: "Erste-Hilfe-Kurse: neue Termine",
-        area: "Pflege",
+        area: "Produktion",
         date: "19.10.2026",
-        by: "Fortbildung",
+        by: "Arbeitsschutz",
         teaser: "Für November und Dezember gibt es neue Termine. Die Anmeldung läuft über Ihre Leitung.",
       },
       {
@@ -334,16 +334,16 @@ const de = {
       nav: ["Start", "Aktuelles", "Termine", "Team"],
       search: "Suchen",
       heading: "Aktuelles",
-      filters: ["Alle", "Verwaltung", "Pflege", "Personal"],
+      filters: ["Alle", "Verwaltung", "Produktion", "Personal"],
       read: "Weiterlesen",
       more: "Alle News",
     },
     /** Staff publish a post in the admin; it appears on the intranet next to it. */
     admin: {
       title: "So pflegt Ihr Team die News",
-      app: "News-Redaktion",
+      app: "News-App",
       login: "Microsoft",
-      initials: "LK",
+      initials: "TR",
       heading: "Beitrag bearbeiten",
       draft: "Entwurf",
       published: "Veröffentlicht",
@@ -353,7 +353,7 @@ const de = {
         area: "Personal",
         date: "23.10.2026",
         by: "Personalabteilung",
-        teaser: "Der Betriebsarzt impft an drei Tagen in Haus A. Bitte melden Sie sich bis zum 30. Oktober an.",
+        teaser: "Der Betriebsarzt impft an drei Tagen im Haus. Bitte melden Sie sich bis zum 30. Oktober an.",
       },
       save: "Als Entwurf speichern",
       publish: "Veröffentlichen",
@@ -361,7 +361,7 @@ const de = {
       page: "Startseite",
       fresh: "Neu",
       summary:
-        "Beispiel: Eine Mitarbeiterin bearbeitet in unserer Redaktions-App einen News-Beitrag und veröffentlicht ihn. Daneben erscheint er oben auf der Startseite des Intranets.",
+        "Beispiel: Eine Mitarbeiterin bearbeitet in unserer News-App einen News-Beitrag und veröffentlicht ihn. Daneben erscheint er oben auf der Startseite des Intranets.",
     },
     trust: [
       { title: "Bleibt in Ihrem Microsoft 365", text: "Beiträge, Termine und Seiten liegen weiter in Ihren SharePoint-Listen." },
@@ -414,7 +414,7 @@ const de = {
     ],
     proof: {
       text: `${N.internalApps} interne Apps für eine Organisation in Deutschland gebaut`,
-      types: ["Anfragen", "Onboarding", "News-Redaktion", "Redaktionskalender"],
+      types: ["Anträge", "Onboarding", "News", "Redaktionsplan"],
     },
   },
 
@@ -494,12 +494,12 @@ const de = {
         text: "Bausteine für News, Navigation, Suche, Personen und Umfragen.",
       },
       {
-        kind: "News-Redaktion",
+        kind: "News-App",
         fact: "Schreiben, veröffentlichen, im Intranet sehen",
         text: "Eine App für die Redaktion, mit Entwurf, Bereich und Microsoft-Login.",
       },
       {
-        kind: "Redaktionskalender",
+        kind: "Redaktionsplan",
         fact: "Alle Kanäle einer Woche auf einen Blick",
         text: "Jeder Beitrag zeigt Bereich, Status und die zuständige Person.",
       },
@@ -572,8 +572,8 @@ const de = {
       caption: "Beispiel: eine Intranet-Startseite aus Webparts. Eigene Darstellung, keine Kundendaten.",
       parts: {
         nav: "Hauptnavigation",
-        news: "News Center",
-        links: "Quick Links",
+        news: "Aktuelles",
+        links: "Schnellzugriff",
         people: "Jubiläen",
         events: "Kalender",
       },
