@@ -8,7 +8,7 @@
 
 ## What we build
 
-- [SharePoint web parts](https://coditu.com/en#services): Web parts that slot into existing SharePoint pages and show the client's SharePoint lists live. Over 40 built for one organisation; a new web part is usually 5–10 hours of work.
+- [SharePoint web parts](https://coditu.com/en#services): Web parts that slot into existing SharePoint pages and show the client's SharePoint lists live. 40 web parts and extensions built for one organisation; a new web part is usually 5–10 hours of work.
 - [SharePoint web parts development](https://coditu.com/en/services/sharepoint-web-parts-development): Dedicated page on getting a SharePoint/SPFx web part redesigned or built — in the client's design, live from their SharePoint lists, usually 1–2 days.
 - [SPFx developer](https://coditu.com/en/services/spfx-developer): Dedicated page for SPFx development specifically — one team (no subcontractors), weekly sprints, billed by the hour or per piece.
 - [SharePoint development, Berlin](https://coditu.com/en/services/sharepoint-development-berlin): Dedicated page for SharePoint/SPFx development with a fixed contact based in Berlin.

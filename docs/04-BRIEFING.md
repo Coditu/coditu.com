@@ -17,7 +17,8 @@ previously undersold, is the **Baukasten**: a component kit (React/shadcn-based,
 client's own design) with Microsoft Entra login, backed by Python modules over SharePoint
 and Microsoft Graph, hosted on the client's own server — so a new client gets a themed
 app in 1–2 days instead of a from-scratch build. One real deployment of it (anonymised on
-the public site — see "Anonymity," below) runs 6+ apps in production.
+the public site — see "Anonymity," below) has 6+ apps built (published as
+"built", not "in use"; every public number lives in `lib/numbers.ts`).
 
 Team: Mohamed Tamer (Frontend Lead, Cairo), Abdelrahman Elkhateeb (Frontend Engineer,
 Cairo), Ahmed Yehia (Backend & DevOps, Cairo), Adam Nafie (Client Partnerships, Berlin —
@@ -92,7 +93,7 @@ all, full stop ("we don't hold data, MS does" — Microsoft does); don't raise t
 again. The data-residency claim is unhedged for exactly this reason ("Wir bauen direkt in
 Ihrem Microsoft 365..." — no "wo es geht"/"where possible" qualifier).
 
-**Anonymity:** the real client behind the Baukasten and the "~40 web parts, one
+**Anonymity:** the real client behind the Baukasten and the "40 web parts and extensions, one
 organisation, almost a year of weekly sprints" reference numbers is never named — no logo,
 no name, anywhere on the public site (`docs/00-CONTEXT.md` rule 5). An e2e test
 (`"nothing invented, no old name, no old address"`) greps the whole rendered homepage for

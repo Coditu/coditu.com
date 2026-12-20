@@ -9,6 +9,7 @@
  * filled before a production deploy are written as PLACEHOLDER in square brackets;
  * `scripts/deploy-production.sh` refuses to ship while any are left.
  */
+import { NUMBERS as N } from "@/lib/numbers";
 import { CONTACT_EMAIL } from "@/lib/site-config";
 
 export type LegalLine = string | { label: string; href: string };
@@ -152,7 +153,7 @@ const de = {
       },
     },
     facts: [
-      { id: "T.01", text: "Erste App-Version in 1–2 Tagen" },
+      { id: "T.01", text: `Erste App-Version in ${N.firstVersionDays} Tagen` },
       { id: "T.02", text: "Sie sehen jeden Schritt im Board" },
       { id: "T.03", text: "Läuft in Ihrem Microsoft 365" },
     ],
@@ -187,7 +188,7 @@ const de = {
         title: "SharePoint-Webparts",
         problem: "„Unser Intranet ist unübersichtlich und veraltet.“",
         text: "Webparts, die sich in Ihre bestehenden SharePoint-Seiten einfügen und Ihre Listen live zeigen.",
-        result: "Über 40 Webparts für eine Organisation, meist 1–2 Tage pro Webpart.",
+        result: `${N.webPartsAndExtensions} Webparts und Erweiterungen für eine Organisation, meist ${N.webPartDays} Tage pro Webpart.`,
         labels: ["Filter nach Bereich", "Vier Wochen im Blick", "Live aus SharePoint"],
         summary:
           "Nachbau eines Kalender-Webparts im Intranet: ein Filter nach Bereich, vier Wochen mit markierten Terminen und daneben die nächsten Termine aus einer SharePoint-Liste.",
@@ -196,7 +197,7 @@ const de = {
         title: "Interne Apps",
         problem: "„Das läuft bei uns noch über Papier, Excel und E-Mail.“",
         text: "Kleine, fokussierte Apps nach Ihrer Skizze – für Anträge, Onboarding oder den Redaktionsplan.",
-        result: "Erste Version in 1–2 Tagen, mit Microsoft-Login und Rechten nach Gruppen.",
+        result: `Erste Version in ${N.firstVersionDays} Tagen, mit Microsoft-Login und Rechten nach Gruppen.`,
         labels: ["Login mit Microsoft", "Daten in SharePoint", "Status auf einen Blick"],
         summary:
           "Nachbau eines Redaktionsplans: angemeldet mit Microsoft, eine Woche mit einer Zeile je Kanal, jeder Beitrag mit Bereich, Status und Redakteurin.",
@@ -408,9 +409,9 @@ const de = {
       },
     ],
     proof: {
-      label: "Im Einsatz",
-      stat: "6+ Apps",
-      statText: "bei einer Organisation in Deutschland",
+      label: "Gebaut",
+      stat: `${N.internalApps} interne Apps`,
+      statText: "für eine Organisation in Deutschland",
       types: ["Anfragen", "Onboarding", "News-Redaktion", "Redaktionskalender"],
       caption: "Nur beispielhaft, keine echten Kundendaten.",
     },
@@ -461,8 +462,8 @@ const de = {
         text: "Sie schicken uns eine Skizze, ein Foto oder ein paar Sätze. Im Gespräch klären wir, was die App können muss.",
       },
       {
-        title: "Erste Version in 1–2 Tagen",
-        text: "Zuerst bekommen Sie etwas zum Anklicken. Eine erste App-Version braucht bei uns etwa 10 bis 14 Stunden Arbeit.",
+        title: `Erste Version in ${N.firstVersionDays} Tagen`,
+        text: `Zuerst bekommen Sie etwas zum Anklicken. Eine erste App-Version braucht bei uns etwa ${N.firstAppHours} Stunden Arbeit.`,
       },
       {
         title: "Wöchentlicher Sprint & Feedback",
@@ -494,10 +495,10 @@ const de = {
     footer: ["Kunde anonym", "Abbildung beispielhaft"],
     factsLabel: "Aus dem Projekt",
     facts: [
-      { value: "über 40", text: "Webparts für eine Organisation" },
-      { value: "5–10 Std.", text: "für einen neuen Webpart, meist 1–2 Tage" },
-      { value: "10–14 Std.", text: "für die erste Version einer internen App" },
-      { value: "≤ 2 Std.", text: "für die meisten Änderungswünsche" },
+      { value: N.webPartsAndExtensions, text: "Webparts und Erweiterungen für eine Organisation" },
+      { value: `${N.webPartHours} Std.`, text: `für einen neuen Webpart, meist ${N.webPartDays} Tage` },
+      { value: `${N.firstAppHours} Std.`, text: "für die erste Version einer internen App" },
+      { value: `≤ ${N.changeHours} Std.`, text: "für die meisten Änderungswünsche" },
     ],
     built: [
       {
@@ -609,7 +610,7 @@ const de = {
       meta: {
         title: "SharePoint-Webparts entwickeln lassen",
         description:
-          "SharePoint- und SPFx-Webparts für Ihr Intranet, in Ihrem Design, live aus Ihren SharePoint-Listen. Meist 1–2 Tage pro Webpart, zu Sätzen unter dem deutschen Marktdurchschnitt.",
+          `SharePoint- und SPFx-Webparts für Ihr Intranet, in Ihrem Design, live aus Ihren SharePoint-Listen. Meist ${N.webPartDays} Tage pro Webpart, zu Sätzen unter dem deutschen Marktdurchschnitt.`,
       },
       title: "SharePoint-Webparts entwickeln lassen",
       intro:
@@ -624,7 +625,7 @@ const de = {
           text: "Keine Kopie der Daten. Ihre Listen bleiben die Quelle, das Webpart zeigt sie nur neu an.",
         },
         {
-          title: "Meist 1–2 Tage",
+          title: `Meist ${N.webPartDays} Tage`,
           text: "Ein einzelnes Webpart braucht selten länger – siehe die Zahlen unten, aus einem echten Projekt.",
         },
       ],
@@ -773,7 +774,7 @@ const de = {
       {
         question: "Wie schnell gibt es eine erste Version?",
         answer:
-          "Ein neuer Webpart braucht meist 1–2 Tage. Auch die erste Version einer internen App steht in 1–2 Tagen.",
+          `Ein neuer Webpart braucht meist ${N.webPartDays} Tage. Auch die erste Version einer internen App steht in ${N.firstVersionDays} Tagen.`,
       },
       {
         question: "Arbeiten Sie nur mit SharePoint und Microsoft 365?",

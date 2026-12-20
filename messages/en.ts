@@ -2,6 +2,7 @@
  * Every English string on the site. Same shape as `messages/de.ts`, which is
  * the primary language. DRAFT — translated from the German draft.
  */
+import { NUMBERS as N } from "@/lib/numbers";
 import { CONTACT_EMAIL } from "@/lib/site-config";
 
 import type { LegalSection, Messages } from "./de";
@@ -107,7 +108,7 @@ const en: Messages = {
       },
     },
     facts: [
-      { id: "T.01", text: "First app version in 1–2 days" },
+      { id: "T.01", text: `First app version in ${N.firstVersionDays} days` },
       { id: "T.02", text: "You see every step on the board" },
       { id: "T.03", text: "Runs in your Microsoft 365" },
     ],
@@ -134,7 +135,7 @@ const en: Messages = {
         title: "SharePoint web parts",
         problem: "“Our intranet is cluttered and out of date.”",
         text: "Web parts that slot into your existing SharePoint pages and show your lists live.",
-        result: "More than 40 web parts for one organisation, mostly 1–2 days per web part.",
+        result: `${N.webPartsAndExtensions} web parts and extensions for one organisation, mostly ${N.webPartDays} days per web part.`,
         labels: ["Filter by area", "Four weeks at a glance", "Live from SharePoint"],
         summary:
           "Rebuild of a calendar web part on an intranet: a filter by area, four weeks with marked events and, beside them, the next events from a SharePoint list.",
@@ -143,7 +144,7 @@ const en: Messages = {
         title: "Internal apps",
         problem: "“We still do this on paper, in Excel and by e-mail.”",
         text: "Small, focused apps built from your sketch — for requests, onboarding or the editorial plan.",
-        result: "A first version in 1–2 days, with Microsoft sign-in and rights by group.",
+        result: `A first version in ${N.firstVersionDays} days, with Microsoft sign-in and rights by group.`,
         labels: ["Sign in with Microsoft", "Data in SharePoint", "Status at a glance"],
         summary:
           "Rebuild of an editorial planner: signed in with Microsoft, one week with a row per channel, each post with its area, status and editor.",
@@ -335,9 +336,9 @@ const en: Messages = {
       },
     ],
     proof: {
-      label: "In production",
-      stat: "6+ apps",
-      statText: "at one organisation in Germany",
+      label: "Built",
+      stat: `${N.internalApps} internal apps`,
+      statText: "for one organisation in Germany",
       types: ["Requests", "Onboarding", "News editing", "Editorial calendar"],
       caption: "Illustrative only, no real client data.",
     },
@@ -383,8 +384,8 @@ const en: Messages = {
         text: "You send us a sketch, a photo or a few sentences. On a call we work out what the app has to do.",
       },
       {
-        title: "First version in 1–2 days",
-        text: "First you get something to click through. A first app version takes us about 10 to 14 hours of work.",
+        title: `First version in ${N.firstVersionDays} days`,
+        text: `First you get something to click through. A first app version takes us about ${N.firstAppHours} hours of work.`,
       },
       {
         title: "Weekly sprint & feedback",
@@ -410,10 +411,10 @@ const en: Messages = {
     footer: ["Client anonymous", "Illustration only"],
     factsLabel: "From the project",
     facts: [
-      { value: "40+", text: "web parts for one organisation" },
-      { value: "5–10 h", text: "for a new web part, mostly 1–2 days" },
-      { value: "10–14 h", text: "for the first version of an internal app" },
-      { value: "≤ 2 h", text: "for most change requests" },
+      { value: N.webPartsAndExtensions, text: "web parts and extensions for one organisation" },
+      { value: `${N.webPartHours} h`, text: `for a new web part, mostly ${N.webPartDays} days` },
+      { value: `${N.firstAppHours} h`, text: "for the first version of an internal app" },
+      { value: `≤ ${N.changeHours} h`, text: "for most change requests" },
     ],
     built: [
       {
@@ -503,7 +504,7 @@ const en: Messages = {
       meta: {
         title: "SharePoint Web Parts Development",
         description:
-          "SharePoint and SPFx web parts for your intranet, in your design, live from your SharePoint lists. Usually 1–2 days per web part, at rates below the German market average.",
+          `SharePoint and SPFx web parts for your intranet, in your design, live from your SharePoint lists. Usually ${N.webPartDays} days per web part, at rates below the German market average.`,
       },
       title: "SharePoint Web Parts Development",
       intro:
@@ -518,7 +519,7 @@ const en: Messages = {
           text: "No copy of your data. Your lists stay the source; the web part just shows them differently.",
         },
         {
-          title: "Usually 1–2 days",
+          title: `Usually ${N.webPartDays} days`,
           text: "A single web part rarely takes longer — see the numbers below, from a real project.",
         },
       ],
@@ -659,7 +660,7 @@ const en: Messages = {
       },
       {
         question: "How soon is there a first version?",
-        answer: "A new web part usually takes 1–2 days. The first version of an internal app is also ready in 1–2 days.",
+        answer: `A new web part usually takes ${N.webPartDays} days. The first version of an internal app is also ready in ${N.firstVersionDays} days.`,
       },
       {
         question: "Do you only work with SharePoint and Microsoft 365?",

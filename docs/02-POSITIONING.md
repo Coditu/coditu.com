@@ -45,8 +45,12 @@ to exactly the buyer being targeted, and would draw scrutiny onto the rate inste
 
 What runs instead, all of it already true:
 
-- über 40 Webparts for one organisation, including complex ones — Organigramm, Kalender
-- six apps in production
+- 40 Webparts and extensions for one organisation (37 web parts + 3 SharePoint extensions, counted
+  2026-12-20), including complex ones — Organigramm, Kalender
+- 6+ internal apps **built**. Not "in use" or "in production": how many the client runs is unconfirmed
+- a first app version in 1–2 days
+
+Every one of these lives in `lib/numbers.ts`, once
 - almost a year of weekly sprints with the same client
 
 ## Prices
