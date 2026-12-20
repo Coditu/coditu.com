@@ -18,12 +18,12 @@ not the logo. Clear space ≥ 0.5 × mark height; minimum mark 20 px.
 
 | Part | Spec |
 |---|---|
-| Bar | `<header>`, `h-16 lg:h-[84px]`, `flex items-center justify-between gap-6 border-b border-line`, sticky optional (`sticky top-0 z-10 bg-paper/95`) |
+| Bar | `<header>`, `h-16 xl:h-[84px]`, `flex items-center justify-between gap-3 sm:gap-6 border-b border-line`, sticky optional (`sticky top-0 z-10 bg-paper/95`) |
 | Logo | left, links to `/`, `aria-label="Coditu Startseite"` |
-| Links | `<nav aria-label="Hauptnavigation">`, `hidden lg:flex gap-10 text-[15px] font-medium`, `text-ink hover:text-blueprint`; current page `text-blueprint underline underline-offset-[6px]` + `aria-current="page"` |
+| Links | `<nav aria-label="Hauptnavigation">`, `hidden xl:flex gap-8 2xl:gap-10 text-[15px] font-medium`, `text-ink hover:text-blueprint`; current page `text-blueprint underline underline-offset-[6px]` + `aria-current="page"` |
 | Language switch | `font-mono text-[12px] uppercase` `DE / EN`; active: `text-ink font-semibold border-b border-ink` + `aria-current="true"`; other: real `<a href hreflang="en" lang="en">` `text-ink-muted`. Wrapped in `role="group" aria-label="Sprache"` |
 | Action | `outline` button `sm` „Gespräch buchen“ — **not** orange (the hero owns the orange) |
-| Mobile | links move into a menu button (`aria-expanded`, `aria-controls`), sheet below the bar, full-width 44 px rows |
+| Below `xl` | LinkedIn hides below `sm` (it is in the footer); links move into a menu button (`aria-expanded`, `aria-controls`), sheet below the bar, full-width 44 px rows |
 
 ## Section header
 

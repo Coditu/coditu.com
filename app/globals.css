@@ -196,7 +196,7 @@
     scroll-padding-top: 80px;
   }
 
-  @media (min-width: 64rem) {
+  @media (min-width: 80rem) {
     html {
       scroll-padding-top: 100px;
     }

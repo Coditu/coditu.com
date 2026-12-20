@@ -28,13 +28,13 @@ export function SiteNav({
 
   return (
     <header className="sticky top-0 z-10 border-b border-line bg-paper/95">
-      <Container className="relative flex h-16 items-center justify-between gap-3 sm:gap-6 lg:h-[84px]">
+      <Container className="relative flex h-16 items-center justify-between gap-3 sm:gap-6 xl:h-[84px]">
         <a href={pages.home[locale]} aria-label={t.nav.homeLabel} className="inline-flex min-h-11 items-center">
           <CoditusLockup markSize={24} />
         </a>
 
-        <nav aria-label={t.nav.mainLabel} className="hidden lg:block">
-          <ul className="flex gap-8 xl:gap-10">
+        <nav aria-label={t.nav.mainLabel} className="hidden xl:block">
+          <ul className="flex gap-8 2xl:gap-10">
             {links.map((link) => (
               <li key={link.href}>
                 <a
@@ -61,7 +61,7 @@ export function SiteNav({
           </a>
           <LanguageSwitch locale={locale} label={t.language.groupLabel} switchTo={t.language.switchTo} hashMap={hashMap} pathMap={pathMap} />
           <ThemeToggle label={t.nav.themeToggle} />
-          <ButtonLink href={booking} variant="outline" size="sm" className="hidden lg:inline-flex">
+          <ButtonLink href={booking} variant="outline" size="sm" className="hidden xl:inline-flex">
             {t.nav.booking}
           </ButtonLink>
           <MobileMenu

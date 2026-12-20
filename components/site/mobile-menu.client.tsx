@@ -5,7 +5,7 @@ import { Menu, X } from "lucide-react";
 import { buttonClasses } from "@/components/ui/button";
 
 /**
- * Below `lg`: the nav links in a sheet under the 64 px bar, full-width 44 px
+ * Below `xl`: the nav links in a sheet under the 64 px bar, full-width 44 px
  * rows. A native popover: Escape, clicking outside and the button's expanded
  * state come from the browser. A link only jumps within the page, so it closes
  * the sheet itself.
@@ -22,7 +22,7 @@ export function MobileMenu({
   const close = () => document.getElementById("mobile-menu")?.hidePopover();
 
   return (
-    <div className="group lg:hidden">
+    <div className="group xl:hidden">
       <button
         type="button"
         popoverTarget="mobile-menu"

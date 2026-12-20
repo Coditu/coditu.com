@@ -565,6 +565,23 @@ for (const { lang, home, imprint, privacy } of LANGS) {
       await expect(footer).toContainText(`© ${new Date().getFullYear()} Coditu`);
     });
 
+    // The page clips sideways overflow, so the scroll test below cannot see a cut-off header.
+    test("header: everything fits from 320 to 1440, the menu button takes over below 1280", async ({ page }) => {
+      await page.goto(home);
+      for (const width of [320, 375, 768, 1024, 1279, 1280, 1440]) {
+        await page.setViewportSize({ width, height: 800 });
+        const right = await page.evaluate(() =>
+          Math.max(
+            ...Array.from(document.querySelectorAll<HTMLElement>("header a, header button"))
+              .filter((el) => el.offsetWidth > 0 && !el.closest("[popover]"))
+              .map((el) => el.getBoundingClientRect().right)
+          )
+        );
+        expect(right, `at ${width}px`).toBeLessThanOrEqual(width - 16);
+        await expect(page.locator('button[popovertarget="mobile-menu"]')).toBeVisible({ visible: width < 1280 });
+      }
+    });
+
     test("no horizontal scroll from 320 to 2560", async ({ page }) => {
       await page.goto(home);
       for (const width of [320, 360, 390, 430, 640, 744, 834, 1024, 1280, 1440, 1728, 1920, 2560]) {
