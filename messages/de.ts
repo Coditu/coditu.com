@@ -553,6 +553,14 @@ const de = {
     ],
   },
 
+  /** Labels for confirmed client results (components/site/client-results.tsx). */
+  clientResults: {
+    title: "Ergebnisse",
+    before: "Vorher",
+    after: "Nachher",
+    method: "So haben wir gerechnet",
+  },
+
   /**
    * Security & data: four confirmed points and our own drawing of where the
    * work lives. See docs/02-POSITIONING.md "DSGVO and security claims" for

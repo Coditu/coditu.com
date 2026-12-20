@@ -462,6 +462,13 @@ const en: Messages = {
   // See docs/02-POSITIONING.md "DSGVO and security claims" for what is
   // confirmed. A fifth point was cut rather than published unconfirmed —
   // add it back once the team confirms it.
+  clientResults: {
+    title: "Results",
+    before: "Before",
+    after: "After",
+    method: "How we calculated this",
+  },
+
   securitySection: {
     title: "What happens to your data",
     intro: "How we handle your data, your access and your code.",
