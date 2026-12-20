@@ -163,7 +163,7 @@ function EntryCard({
       <span className="text-[13px] leading-tight font-semibold">{entry.title}</span>
       <span className="self-start rounded-tag bg-surface-sunk px-1.5 py-px text-[12px]">{entry.area}</span>
       {pin ? (
-        <Pin label={pin} at="top-full left-0 mt-1.5">
+        <Pin label={pin} at="top-full right-0 mt-1.5 sm:right-auto sm:left-0">
           {state}
         </Pin>
       ) : (

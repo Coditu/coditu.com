@@ -18,7 +18,7 @@ export function FilterChip({ pressed, onClick, children }: { pressed: boolean; o
       aria-pressed={pressed}
       onClick={onClick}
       className={cn(
-        "rounded-tag border px-2.5 py-1 font-mono text-label uppercase transition-colors duration-150",
+        "min-h-9 rounded-tag border px-2.5 py-1 font-mono text-label uppercase transition-colors duration-150",
         pressed ? "border-blueprint bg-blueprint text-blueprint-ink" : "border-line-input text-ink-muted hover:border-blueprint hover:text-blueprint"
       )}
     >
