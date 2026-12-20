@@ -28,7 +28,7 @@ export function SiteNav({
 
   return (
     <header className="sticky top-0 z-10 border-b border-line bg-paper/95">
-      <Container className="relative flex h-16 items-center justify-between gap-6 lg:h-[84px]">
+      <Container className="relative flex h-16 items-center justify-between gap-3 sm:gap-6 lg:h-[84px]">
         <a href={pages.home[locale]} aria-label={t.nav.homeLabel} className="inline-flex min-h-11 items-center">
           <CoditusLockup markSize={24} />
         </a>
@@ -48,14 +48,14 @@ export function SiteNav({
           </ul>
         </nav>
 
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-1 sm:gap-4">
           <a
             href={LINKEDIN_URL}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={t.nav.linkedin}
             title={t.nav.linkedin}
-            className="inline-flex size-11 items-center justify-center text-ink-muted transition-colors duration-150 hover:text-blueprint"
+            className="hidden size-11 items-center justify-center text-ink-muted transition-colors duration-150 hover:text-blueprint sm:inline-flex"
           >
             <Linkedin aria-hidden="true" size={20} strokeWidth={1.5} />
           </a>
