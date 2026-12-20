@@ -107,10 +107,10 @@ const en: Messages = {
         ],
       },
     },
-    facts: [
-      { id: "T.01", text: `First app version in ${N.firstVersionDays} days` },
-      { id: "T.02", text: "You see every step on the board" },
-      { id: "T.03", text: "Runs in your Microsoft 365" },
+    numbers: [
+      { value: N.webPartsAndExtensions, text: "web parts & extensions" },
+      { value: N.internalApps, text: "internal apps built" },
+      { value: `${N.firstVersionDays} days`, text: "to the first version" },
     ],
     team: {
       listLabel: "The team",

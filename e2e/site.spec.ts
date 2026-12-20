@@ -217,6 +217,18 @@ for (const { lang, home, imprint, privacy } of LANGS) {
             : "1 task per client · one screen or one feature · in up to 3 days",
         ),
       ).toBeVisible();
+      // Three numbers right under the buttons, seen without scrolling on a laptop.
+      const numbers = page.locator("#hero-title ~ ul > li");
+      await expect(numbers).toHaveText(
+        lang === "de"
+          ? ["40Webparts & Erweiterungen", "6+interne Apps gebaut", "1–2 Tagebis zur ersten Version"]
+          : ["40web parts & extensions", "6+internal apps built", "1–2 daysto the first version"],
+      );
+      for (const [width, height] of [[1280, 720], [1366, 650], [1440, 900]]) {
+        await page.setViewportSize({ width, height });
+        const last = (await numbers.last().boundingBox())!;
+        expect(last.y + last.height, `${width}x${height}`).toBeLessThanOrEqual(height);
+      }
       // Text on the left, the stage beside it on the right, both above the fold.
       const stage = page.locator("[data-hero-stage]");
       const h1 = (await page.locator("h1").boundingBox())!;

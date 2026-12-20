@@ -152,10 +152,11 @@ const de = {
         ],
       },
     },
-    facts: [
-      { id: "T.01", text: `Erste App-Version in ${N.firstVersionDays} Tagen` },
-      { id: "T.02", text: "Sie sehen jeden Schritt im Board" },
-      { id: "T.03", text: "Läuft in Ihrem Microsoft 365" },
+    /** The three numbers under the buttons. Values: lib/numbers.ts. */
+    numbers: [
+      { value: N.webPartsAndExtensions, text: "Webparts & Erweiterungen" },
+      { value: N.internalApps, text: "interne Apps gebaut" },
+      { value: `${N.firstVersionDays} Tage`, text: "bis zur ersten Version" },
     ],
     team: {
       listLabel: "Das Team",

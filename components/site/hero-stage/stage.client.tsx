@@ -190,7 +190,7 @@ export function HeroStage({ labels }: { labels: Labels }) {
                     return (
                       <div
                         key={label}
-                        className="hidden flex-col items-start gap-2 rounded-ui border border-dashed border-line-input p-3 text-ink-muted @min-[30rem]:flex"
+                        className="hidden flex-col items-start gap-2 rounded-ui border border-dashed border-line-input p-3 text-ink-muted @min-[26rem]:flex"
                       >
                         {Icon && <Icon className="size-4" strokeWidth={1.5} />}
                         <span className="text-[13px] leading-tight font-semibold">{label}</span>

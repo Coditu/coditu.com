@@ -14,7 +14,9 @@ import { HeroStage } from "./hero-stage/stage.client";
  * 2026-11-01 to match the "Sie wählen die Bausteine…" headline — it used to
  * draw a literal mail → app sequence, built for the retired "Von der Mail
  * zur App" headline). On phones the stage comes after the text. Spec:
- * docs/design-system/components/page-sections.md → Hero.
+ * docs/design-system/components/page-sections.md → Hero. The three numbers sit
+ * right under the buttons so a laptop shows them without scrolling; short
+ * screens (1366 × 768) get a smaller headline for the same reason.
  */
 export function Hero({ locale }: { locale: Locale }) {
   const t = getMessages(locale);
@@ -26,15 +28,15 @@ export function Hero({ locale }: { locale: Locale }) {
   return (
     <section aria-labelledby="hero-title">
       <Container>
-        <div className="grid gap-12 pt-12 pb-16 lg:grid-cols-12 lg:items-center lg:gap-16 lg:pt-20 lg:pb-24">
-          <div className="lg:col-span-6">
+        <div className="grid gap-12 pt-10 pb-16 lg:grid-cols-12 lg:items-center lg:pt-12 lg:pb-20 [@media(min-width:64rem)_and_(max-height:44rem)]:pt-6">
+          <div className="min-w-0 lg:col-span-7">
             <p className="text-[15px] font-semibold text-blueprint">{h.label}</p>
-            <h1 id="hero-title" className="mt-5 max-w-[16ch] text-display text-balance">
+            <h1 id="hero-title" className="mt-4 max-w-[16ch] text-display text-balance [@media(min-width:64rem)_and_(max-height:44rem)]:text-[3.75rem]">
               {h.title}
               <span className="text-blueprint">.</span>
             </h1>
-            <p className="mt-6 max-w-[52ch] text-lead text-pretty text-ink-muted">{h.lead}</p>
-            <div className="mt-9 flex flex-wrap gap-4">
+            <p className="mt-5 max-w-[52ch] text-lead text-pretty text-ink-muted">{h.lead}</p>
+            <div className="mt-7 flex flex-wrap gap-4">
               <ButtonLink href={freeTaskMailto} variant="cta" size="lg">
                 {h.cta}
               </ButtonLink>
@@ -42,16 +44,19 @@ export function Hero({ locale }: { locale: Locale }) {
                 {h.booking}
               </ButtonLink>
             </div>
-            <p className="mt-5 max-w-[52ch] text-[15px] text-ink-muted">{h.freeTask.line}</p>
-            <p className="mt-2 font-mono text-label text-ink-muted uppercase">{h.freeTask.fine}</p>
-            <ul className="mt-12 grid gap-4 border-t border-ink pt-5 sm:grid-cols-3">
-              {h.facts.map((fact) => (
-                <li key={fact.id} className="text-[15px] leading-snug font-semibold">
-                  {fact.text}
+            <ul className="mt-7 grid gap-x-4 gap-y-2 border-t border-ink pt-4 sm:grid-cols-3">
+              {h.numbers.map((number) => (
+                <li key={number.text} className="flex items-baseline gap-3 sm:flex-col sm:gap-0.5">
+                  <span className="min-w-[7.5rem] text-[28px] leading-tight font-bold tracking-[-0.02em] whitespace-nowrap">
+                    {number.value}
+                  </span>
+                  <span className="text-[14px] leading-snug text-ink-muted">{number.text}</span>
                 </li>
               ))}
             </ul>
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+            <p className="mt-6 max-w-[52ch] text-[15px] text-ink-muted">{h.freeTask.line}</p>
+            <p className="mt-2 font-mono text-label text-ink-muted uppercase">{h.freeTask.fine}</p>
+            <div className="mt-6 flex flex-wrap items-center gap-4">
               <ul aria-label={h.team.listLabel} className="flex gap-2">
                 {h.team.members.map((member) => (
                   <li key={member.slug}>
@@ -62,7 +67,7 @@ export function Hero({ locale }: { locale: Locale }) {
               <p className="font-mono text-label text-ink-muted uppercase">{h.team.line}</p>
             </div>
           </div>
-          <div className="lg:col-span-6">
+          <div className="min-w-0 lg:col-span-5">
             <HeroStage labels={h.request} />
           </div>
         </div>
