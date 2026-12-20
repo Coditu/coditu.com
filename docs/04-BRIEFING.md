@@ -166,6 +166,10 @@ keyword landing pages cost nothing here — fully static. **Run `npm run budgets
 writing the next client-side feature, not after** — this is close enough that a non-trivial
 addition could fail the gate outright.
 
+**Update 2026-12-20:** the homepage is at 153.0 KB and the gate is now 157 KB. The crash page used to
+import both text files, so all copy went to every visitor. Client components must never import
+`messages/de.ts` or `en.ts` as values; pass strings as props.
+
 ## What's still open
 
 - **Production is live and deploying on every merge to `main`** — this note previously said

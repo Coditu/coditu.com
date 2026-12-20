@@ -21,8 +21,8 @@ import { gzipSync } from "node:zlib";
 
 const BASE = process.env.E2E_PROD_URL ?? "http://localhost:3000";
 const BRIEF_KB = 130;
-// 170 → 172 with the hero stage (e-mail → sketch → app, ~2.5 KB gz of its own); measured 170.0.
-const GATE_KB = 172;
+// Measured 153.0 once the crash page stopped loading all the site's copy (messages/error.ts).
+const GATE_KB = 157;
 
 const kb = (bytes) => bytes / 1024;
 

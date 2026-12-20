@@ -1069,12 +1069,6 @@ const en: Messages = {
     body: "This page does not exist.",
     home: "Go to the home page",
   },
-
-  error: {
-    title: "The page could not be loaded.",
-    body: "A reload won't cause any harm. If the error persists, write to us.",
-    retry: "Reload",
-  },
 };
 
 export default en;

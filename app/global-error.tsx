@@ -2,8 +2,7 @@
 
 import { Button } from "@/components/ui/button";
 import { fontVariables } from "@/lib/fonts";
-import de from "@/messages/de";
-import en from "@/messages/en";
+import { errorMessages } from "@/messages/error";
 
 import "./globals.css";
 
@@ -16,14 +15,14 @@ export default function GlobalError({ error, reset }: { error: Error & { digest?
     <html lang="de">
       <body className={`${fontVariables} bg-paper font-sans antialiased`}>
         <main className="mx-auto flex min-h-dvh max-w-[60ch] flex-col justify-center gap-8 px-4 py-16">
-          {[de, en].map((t, i) => (
+          {errorMessages.map((t, i) => (
             <section key={t.locale} lang={t.locale} className="flex flex-col gap-3">
-              {i === 0 ? <h1 className="text-h2">{t.error.title}</h1> : <h2 className="text-h2">{t.error.title}</h2>}
-              <p className="text-body text-ink-muted">{t.error.body}</p>
+              {i === 0 ? <h1 className="text-h2">{t.title}</h1> : <h2 className="text-h2">{t.title}</h2>}
+              <p className="text-body text-ink-muted">{t.body}</p>
             </section>
           ))}
           <Button onClick={reset} className="self-start">
-            {de.error.retry} / {en.error.retry}
+            {errorMessages.map((t) => t.retry).join(" / ")}
           </Button>
           {error.digest && <p className="font-mono text-label text-ink-muted uppercase">ref {error.digest}</p>}
         </main>

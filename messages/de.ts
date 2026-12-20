@@ -1217,12 +1217,6 @@ const de = {
     body: "Diese Seite gibt es nicht.",
     home: "Zur Startseite",
   },
-
-  error: {
-    title: "Die Seite konnte nicht geladen werden.",
-    body: "Neu laden ist sicher. Wenn der Fehler bleibt, schreiben Sie uns.",
-    retry: "Neu laden",
-  },
 };
 
 export type Messages = typeof de;
