@@ -16,7 +16,7 @@ market. They are not AI-native and must never be marketed as one. Their flagship
 previously undersold, is the **Baukasten**: a component kit (React/shadcn-based, in the
 client's own design) with Microsoft Entra login, backed by Python modules over SharePoint
 and Microsoft Graph, hosted on the client's own server — so a new client gets a themed
-app in 1–3 days instead of a from-scratch build. One real deployment of it (anonymised on
+app in 1–2 days instead of a from-scratch build. One real deployment of it (anonymised on
 the public site — see "Anonymity," below) runs 6+ apps in production.
 
 Team: Mohamed Tamer (Frontend Lead, Cairo), Abdelrahman Elkhateeb (Frontend Engineer,

@@ -152,7 +152,7 @@ const de = {
       },
     },
     facts: [
-      { id: "T.01", text: "Erste App in 1–3 Tagen" },
+      { id: "T.01", text: "Erste App-Version in 1–2 Tagen" },
       { id: "T.02", text: "Sie sehen jeden Schritt im Board" },
       { id: "T.03", text: "Läuft in Ihrem Microsoft 365" },
     ],
@@ -773,7 +773,7 @@ const de = {
       {
         question: "Wie schnell gibt es eine erste Version?",
         answer:
-          "Ein neuer Webpart braucht meist 1–2 Tage. Die erste Version einer internen App steht in wenigen Tagen.",
+          "Ein neuer Webpart braucht meist 1–2 Tage. Auch die erste Version einer internen App steht in 1–2 Tagen.",
       },
       {
         question: "Arbeiten Sie nur mit SharePoint und Microsoft 365?",

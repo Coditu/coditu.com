@@ -107,7 +107,7 @@ const en: Messages = {
       },
     },
     facts: [
-      { id: "T.01", text: "First app in 1–3 days" },
+      { id: "T.01", text: "First app version in 1–2 days" },
       { id: "T.02", text: "You see every step on the board" },
       { id: "T.03", text: "Runs in your Microsoft 365" },
     ],
@@ -659,7 +659,7 @@ const en: Messages = {
       },
       {
         question: "How soon is there a first version?",
-        answer: "A new web part usually takes 1–2 days. The first version of an internal app is ready in a few days.",
+        answer: "A new web part usually takes 1–2 days. The first version of an internal app is also ready in 1–2 days.",
       },
       {
         question: "Do you only work with SharePoint and Microsoft 365?",
