@@ -45,8 +45,8 @@ const de = {
     mainLabel: "Hauptnavigation",
     links: [
       { section: "services" as const, label: "Leistungen" },
+      { section: "reference" as const, label: "Projekte" },
       { section: "process" as const, label: "Arbeitsweise" },
-      { section: "reference" as const, label: "Referenz" },
       { section: "team" as const, label: "Team" },
       { section: "contact" as const, label: "Kontakt" },
     ],
@@ -899,7 +899,7 @@ const de = {
       text: "Schicken Sie uns ein paar Sätze oder eine Skizze. Vor dem Start bekommen Sie von uns eine Schätzung.",
       cta: "Anfrage senden",
       service: "Leistung: {service}",
-      reference: "Unsere Referenz",
+      reference: "Unsere Projekte",
     },
   },
 
@@ -908,8 +908,8 @@ const de = {
     sectionsTitle: "Übersicht",
     sections: [
       { section: "services" as const, label: "Leistungen" },
+      { section: "reference" as const, label: "Projekte" },
       { section: "process" as const, label: "Arbeitsweise" },
-      { section: "reference" as const, label: "Referenz" },
       { section: "security" as const, label: "Sicherheit & Daten" },
       { section: "faq" as const, label: "Häufige Fragen" },
       { section: "contact" as const, label: "Kontakt" },

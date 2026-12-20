@@ -96,6 +96,15 @@ mockup of a real project (HTML/CSS, not SVG or screenshots), rebuilt with exampl
 | Motion | Each card reveals on scroll (`data-reveal="section" data-reveal-on-view`); reduced motion fades only. Nothing loops. |
 | Colour | Blue for app buttons, active day, callouts; status colours only for statuses, always with a word. No orange. |
 
+**Baukasten** (`baukasten.tsx`) closes the section: `h3.text-h2`, intro, one number and tags in
+`lg:col-span-4`; its four points as feature items in two columns in `lg:col-span-8`. No panel.
+
+## Projects
+
+`components/site/reference.tsx`. Up to three cards in `md:grid-cols-3`: tag → key fact as `h3.text-h3`
+→ one line of text. A link only once the client has approved the project page. Smaller projects below
+as a list: 112 px thumbnail, name · kind, one line.
+
 ## Feature / benefit item
 
 ```tsx

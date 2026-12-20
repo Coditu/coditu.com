@@ -9,7 +9,7 @@
 ## What we build
 
 - [SharePoint web parts](https://coditu.com/en#services): Web parts that slot into existing SharePoint pages and show the client's SharePoint lists live. 40 web parts and extensions built for one organisation; a new web part is usually 5–10 hours of work.
-- [SharePoint web parts development](https://coditu.com/en/services/sharepoint-web-parts-development): Dedicated page on getting a SharePoint/SPFx web part redesigned or built — in the client's design, live from their SharePoint lists, usually 1–2 days.
+- [SharePoint web parts development](https://coditu.com/en/services/sharepoint-web-parts-development): Dedicated page on getting a SharePoint/SPFx web part redesigned or built — in the client's design, live from their SharePoint lists, usually 1–2 days. Also covers how it works and the intranet project behind the numbers.
 - [SPFx developer](https://coditu.com/en/services/spfx-developer): Dedicated page for SPFx development specifically — one team (no subcontractors), weekly sprints, billed by the hour or per piece.
 - [SharePoint development, Berlin](https://coditu.com/en/services/sharepoint-development-berlin): Dedicated page for SharePoint/SPFx development with a fixed contact based in Berlin.
 - [SharePoint development, Bavaria](https://coditu.com/en/services/sharepoint-development-bavaria): Dedicated page for companies in Bavaria; projects may qualify for the Digitalbonus.Bayern public funding programme.
@@ -20,8 +20,10 @@
 
 ## Pages
 
-- [Home (English)](https://coditu.com/en): Services, the Baukasten, pricing, reference project and FAQ.
+- [Home (English)](https://coditu.com/en): Services, the Baukasten, projects, how we work and FAQ.
 - [Home (German)](https://coditu.com/de): The same site in German, the primary language.
+- [Data & security](https://coditu.com/en/security): Where client data lives, who has access and who gets the code.
+- [Daten & Sicherheit](https://coditu.com/de/sicherheit): German version of the above.
 - [Blog (English)](https://coditu.com/en/blog): Short, specific answers to the questions clients ask about SharePoint, SPFx web parts, Power Apps and internal apps.
 - [Blog (German)](https://coditu.com/de/blog): The same blog in German.
 

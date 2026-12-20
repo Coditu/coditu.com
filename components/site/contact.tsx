@@ -45,6 +45,7 @@ export function Contact({ locale }: { locale: Locale }) {
           </div>
 
           <div
+            id={t.anchors.team}
             data-reveal="section"
             data-reveal-on-view
             style={{ animationDelay: "80ms" }}

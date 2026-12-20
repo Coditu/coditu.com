@@ -98,22 +98,36 @@ optional next step. The lead is captured even if they never book.
 
 ## Page order
 
-1. Hero — blocks assembling into a working app
-2. **Before/after slider** — moved up from deep in the page
-3. Baukasten — the block catalogue
-4. What we build (three services)
-5. Interactive web part demos
-6. How we work (board, weekly sprints)
-7. Reference — one year of sprints
-8. Security & DSGVO
-9. FAQ · Team · Contact
+Revised 2026-12-20: shorter, with proof early.
 
-(A pricing teaser used to sit here as step 9. Removed 2026-11-03 along with the dedicated pricing
-page and every `{{price:…}}` figure site-wide — see "Prices" below. `/de/pricing` and
-`/en/pricing` 308-redirect to the homepage.)
+1. Hero, with three numbers under the buttons (`lib/numbers.ts`)
+2. **Before/after slider**, then the free-task CTA
+3. What we build (three services), closed by the Baukasten
+4. Projects: up to three cards, key fact first; NVRMiss and Nile Atelier as small items
+5. How we work (board, weekly sprints)
+6. Client testimonial: built (`components/site/testimonial.tsx`), renders nothing until
+   `messages/*.ts` → `testimonial` holds a real, approved quote
+7. Data & security: three lines, then a link to `/de/sicherheit` · `/en/security`
+8. FAQ
+9. Contact · Team (no form yet: there is no form service)
+
+**Moved off the homepage, not deleted:**
+
+| Content | Now on |
+|---|---|
+| Intranet: three steps, news desk mockup, three trust points | web parts service page |
+| "Ein Intranet, Woche für Woche gebaut": title block, all four numbers, what we built, drawing | web parts service page |
+| Security: four points and the drawing | the security page |
+
+**Project cards have no links**, and use only facts already public here, until the client approves
+the project pages. Onboarding is not a card yet: the team has to confirm what may be said about it.
 
 The slider is the strongest two seconds on the site: it makes the problem visceral before a word is
 read. It was buried.
+
+(A pricing teaser used to be on this page. Removed 2026-11-03 with the dedicated pricing page and
+every `{{price:…}}` figure site-wide — see "Prices" below. `/de/pricing` and `/en/pricing`
+308-redirect to the homepage.)
 
 ## Motion
 

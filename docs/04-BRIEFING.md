@@ -53,12 +53,13 @@ if the two ever disagree (update whichever is stale).
 
 ## Current state of the site (as of commit `d50a9ea`)
 
-**Homepage section order:** Hero → Intranet (before/after compare-slider, now
-self-demonstrating) → Baukasten → Services → Process → Reference → Security → Pricing →
-FAQ → Contact. The slider and Baukasten were deliberately promoted ahead of Services —
-Ahmed asked whether the slider should be literally first (above the hero); the decision
-was to keep it at position 2, right after Hero, to keep the H1/headline as the first thing
-a visitor and Google see.
+**Homepage section order (2026-12-20):** Hero → Intranet (before/after compare-slider) →
+Services, closed by the Baukasten → Projects → Process → Testimonial (hidden: no real quote yet) →
+Security (three lines) → FAQ → Contact and team. The longer versions moved: the intranet project,
+its steps and the news desk mockup to the web parts service page, data and security to
+`/de/sicherheit` · `/en/security`. Full list and reasons: `02-POSITIONING.md` "Page order". The
+slider stays at position 2, right after the Hero, so the headline is the first thing a visitor and
+Google see.
 
 **Hero:** "Sie wählen die Bausteine. Wir bauen Ihre App." / "You pick the building blocks.
 We build your app." — replaced "Von der Mail zur App". **The hero's visual animation
@@ -86,7 +87,7 @@ personal profile before Ahmed set up the dedicated one). Every "Gespräch buchen
 call" CTA site-wide reads this one constant; it used to be `null` (dead CTAs everywhere)
 until today.
 
-**DSGVO/Security section:** four confirmed claims, not five. The fifth (an AVV /
+**DSGVO/Security page:** four confirmed claims, not five. The fifth (an AVV /
 Auftragsverarbeitungsvertrag) was deliberately **dropped from the conversation entirely**,
 not just left unconfirmed — Ahmed's instruction: Coditu holds no client data itself at
 all, full stop ("we don't hold data, MS does" — Microsoft does); don't raise the AVV topic

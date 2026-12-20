@@ -36,8 +36,8 @@ const en: Messages = {
     mainLabel: "Main navigation",
     links: [
       { section: "services", label: "Services" },
+      { section: "reference", label: "Projects" },
       { section: "process", label: "How we work" },
-      { section: "reference", label: "Reference" },
       { section: "team", label: "Team" },
       { section: "contact", label: "Contact" },
     ],
@@ -761,7 +761,7 @@ const en: Messages = {
       text: "Send us a few sentences or a sketch. Before we start, you get an estimate from us.",
       cta: "Send a request",
       service: "Service: {service}",
-      reference: "Our reference",
+      reference: "Our projects",
     },
   },
 
@@ -770,8 +770,8 @@ const en: Messages = {
     sectionsTitle: "Overview",
     sections: [
       { section: "services", label: "Services" },
+      { section: "reference", label: "Projects" },
       { section: "process", label: "How we work" },
-      { section: "reference", label: "Reference" },
       { section: "security", label: "Security & data" },
       { section: "faq", label: "Common questions" },
       { section: "contact", label: "Contact" },

@@ -603,9 +603,24 @@ for (const { lang, home, imprint, privacy, security } of LANGS) {
         await expect(footer.locator(`a[href="${home}#${anchor}"]`)).toHaveCount(1);
       }
       await expect(footer.locator(`a[href="${imprint}"]`)).toHaveCount(1);
+      await expect(footer.locator(`a[href="${security}"]`)).toHaveCount(1);
       await expect(footer.locator(`a[href="${privacy}"]`)).toHaveCount(1);
       await expect(footer.locator('a[href="mailto:contact@coditu.com"]')).toHaveCount(1);
       await expect(footer).toContainText(`© ${new Date().getFullYear()} Coditu`);
+    });
+
+    test("every link on the home page leads somewhere: its section exists, its page answers", async ({ page }) => {
+      await page.goto(home);
+      const hrefs = await page.evaluate(() =>
+        [...new Set(Array.from(document.querySelectorAll<HTMLAnchorElement>("a[href]")).map((a) => a.getAttribute("href")!))]
+      );
+      const local = hrefs.filter((href) => /^[/#]/.test(href));
+      expect(local.length).toBeGreaterThan(10);
+      for (const href of local) {
+        const url = new URL(href, page.url());
+        if (url.pathname === home && url.hash) await expect(page.locator(url.hash), href).toHaveCount(1);
+        else expect((await page.request.get(url.pathname)).status(), href).toBe(200);
+      }
     });
 
     // The page clips sideways overflow, so the scroll test below cannot see a cut-off header.

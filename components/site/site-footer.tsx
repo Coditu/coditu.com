@@ -44,7 +44,8 @@ export function SiteFooter({
             <ul className="flex flex-col gap-2">
               {t.footer.sections.map((item) => (
                 <li key={item.section}>
-                  <a href={sectionHref(locale, item.section)} className={link}>
+                  {/* Security has its own page; everything else is a home page section. */}
+                  <a href={item.section === "security" ? pages.security[locale] : sectionHref(locale, item.section)} className={link}>
                     {item.label}
                   </a>
                 </li>
