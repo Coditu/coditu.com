@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { RevealScope } from "@/components/motion/reveal-scope.client";
-import { Baukasten } from "@/components/site/baukasten";
 import { Contact } from "@/components/site/contact";
 import { Faq } from "@/components/site/faq";
 import { Hero } from "@/components/site/hero";
@@ -22,11 +21,9 @@ export async function generateMetadata({ params }: PageProps<"/[lang]">): Promis
 }
 
 /**
- * Sections are added one by one in page order (Phase 2). Order per
- * docs/02-POSITIONING.md "Page order": the before/after slider (Intranet)
- * and the Baukasten were promoted ahead of Services on 2026-11-01 — the
- * slider is the strongest two seconds on the site and was previously
- * buried, and the Baukasten is the flagship offer.
+ * Order and reasons: docs/02-POSITIONING.md "Page order". The long versions
+ * live on their own pages: the intranet project on the web parts service page,
+ * data and security on `pages.security`.
  */
 export default async function HomePage({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
@@ -36,7 +33,6 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
     <>
       <Hero locale={lang} />
       <Intranet locale={lang} />
-      <Baukasten locale={lang} />
       <Services locale={lang} />
       <Process locale={lang} />
       <Reference locale={lang} />

@@ -380,7 +380,7 @@ const de = {
   },
 
   /**
-   * The Baukasten: our flagship offer (docs/02-POSITIONING.md "Baukasten
+   * The Baukasten: our flagship offer, the last part of „Was wir bauen“ (docs/02-POSITIONING.md "Baukasten
    * permissions" — full anonymised description cleared by the team). The
    * client stays anonymous — no name, no logo — per docs/00-CONTEXT.md rule
    * 5 (the EVIM mark is third-party and does not go on the public site
@@ -410,11 +410,8 @@ const de = {
       },
     ],
     proof: {
-      label: "Gebaut",
-      stat: `${N.internalApps} interne Apps`,
-      statText: "für eine Organisation in Deutschland",
+      text: `${N.internalApps} interne Apps für eine Organisation in Deutschland gebaut`,
       types: ["Anfragen", "Onboarding", "News-Redaktion", "Redaktionskalender"],
-      caption: "Nur beispielhaft, keine echten Kundendaten.",
     },
   },
 

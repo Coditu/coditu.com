@@ -426,18 +426,17 @@ for (const { lang, home, imprint, privacy, security } of LANGS) {
       await expect(slider).toHaveValue("50", { timeout: 4000 });
     });
 
-    test("baukasten: follows intranet, precedes services, four points, the proof panel names no client", async ({
+    test("baukasten: closes the services section, four points, the number names no client", async ({
       page,
     }) => {
       await page.goto(home);
       const section = page.locator('section[aria-labelledby="baukasten-title"]');
       expect(await section.getAttribute("id")).toBe("baukasten");
-      await expect(page.locator('section[aria-labelledby="intranet-title"] + section')).toHaveId("baukasten");
-      // Promoted ahead of Services on 2026-11-01 (docs/02-POSITIONING.md "Page order").
-      await expect(page.locator('section[aria-labelledby="baukasten-title"] + section')).toHaveId(
+      await expect(page.locator(`#${lang === "de" ? "leistungen" : "services"} #baukasten`)).toHaveCount(1);
+      await expect(page.locator('section[aria-labelledby="intranet-title"] + section')).toHaveId(
         lang === "de" ? "leistungen" : "services",
       );
-      await expect(section.locator("h3")).toHaveCount(4);
+      await expect(section.locator("h4")).toHaveCount(4);
       // One real, anonymised number — see docs/02-POSITIONING.md "Baukasten
       // permissions". "nothing invented, no old name, no old address" (above)
       // already asserts the client's name never appears anywhere on the page.

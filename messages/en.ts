@@ -336,11 +336,8 @@ const en: Messages = {
       },
     ],
     proof: {
-      label: "Built",
-      stat: `${N.internalApps} internal apps`,
-      statText: "for one organisation in Germany",
+      text: `${N.internalApps} internal apps built for one organisation in Germany`,
       types: ["Requests", "Onboarding", "News editing", "Editorial calendar"],
-      caption: "Illustrative only, no real client data.",
     },
   },
 

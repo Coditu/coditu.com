@@ -7,6 +7,7 @@ import { getMessages, type Locale } from "@/lib/i18n";
 import { CONTACT_EMAIL } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
+import { Baukasten } from "./baukasten";
 import { CalendarFilterDemo } from "./calendar-filter-demo.client";
 import { Container } from "./container";
 import { PlannerFilterDemo } from "./planner-filter-demo.client";
@@ -20,7 +21,8 @@ type S = ReturnType<typeof getMessages>["servicesSection"];
  * mockup sits above the text. Each mockup is a coded rebuild of a real project
  * with example data, in the hero's window frame, with three callouts pinned to
  * it. Mockups are pictures (`aria-hidden`); the figcaption carries a sentence
- * for screen readers. Spec: page-sections.md → Services.
+ * for screen readers. The Baukasten closes the section: the blocks behind all
+ * of it. Spec: page-sections.md → Services.
  */
 export function Services({ locale }: { locale: Locale }) {
   const t = getMessages(locale);
@@ -72,7 +74,8 @@ export function Services({ locale }: { locale: Locale }) {
             </article>
           ))}
         </div>
-        <p className="mt-16">
+        <Baukasten locale={locale} />
+        <p className="mt-12">
           <a href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(s.more.subject)}`} className={textLink}>
             {s.more.label}
           </a>
