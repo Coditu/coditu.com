@@ -69,7 +69,7 @@ export default async function LandingPage({ params }: PageProps<"/[lang]/service
       <p className="mt-6 max-w-[64ch] text-[15px] leading-normal text-ink-muted">{p.priceLine}</p>
 
       <div className="mt-10 flex flex-wrap gap-4">
-        <ButtonLink href={mailto} variant="cta" size="lg">
+        <ButtonLink href={mailto} variant="cta" size="lg" className="h-auto min-h-[54px] py-2 whitespace-normal">
           {p.cta}
         </ButtonLink>
         {BOOKING_URL && (
