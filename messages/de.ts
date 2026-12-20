@@ -372,10 +372,19 @@ const de = {
     /** The steps are on the web parts service page; this id is the link target. */
     stepsId: "ablauf",
     stepsTitle: "So läuft es ab",
+    stepsIntro:
+      "Das erste Webpart gestalten wir kostenlos neu, in bis zu 3 Tagen. Gefällt es Ihnen, erneuern wir Schritt für Schritt Ihr ganzes Intranet.",
     steps: [
-      { title: "Screenshot schicken", text: "Ein Bild von einem alten Webpart genügt für den Anfang." },
-      { title: "Kostenlos neu gestalten", text: "Wir gestalten es neu und zeigen Ihnen das Ergebnis, in bis zu 3 Tagen." },
-      { title: "Den Rest modernisieren", text: "Gefällt es Ihnen, erneuern wir Schritt für Schritt Ihr ganzes Intranet." },
+      { title: "Skizze oder Screenshot", text: "Ein Bild vom alten Webpart oder ein Foto vom Whiteboard genügt für den Anfang." },
+      { title: "Schätzung", text: "Vor dem Start bekommen Sie eine Schätzung. Danach entscheiden Sie." },
+      {
+        title: "Bauen und testen",
+        text: `Ein neues Webpart braucht meist ${N.webPartHours} Stunden. Getestet wird mit Ihren echten Inhalten und Rechten.`,
+      },
+      {
+        title: "Freigeben und einfügen",
+        text: "Jemand mit Admin-Rechten gibt das Paket im App-Katalog frei. Danach fügt Ihre Redaktion das Webpart auf jeder Seite ein.",
+      },
     ],
     cta: "Webpart kostenlos neu gestalten lassen",
     fine: "Ihre kleine Gratis-Aufgabe · 1 pro Kunde · in bis zu 3 Tagen",
@@ -555,7 +564,7 @@ const de = {
     footer: ["Kunde anonym", "Abbildung beispielhaft"],
     facts: [
       { value: N.webPartsAndExtensions, text: "Webparts und Erweiterungen für eine Organisation" },
-      { value: `${N.webPartHours} Std.`, text: `für einen neuen Webpart, meist ${N.webPartDays} Tage` },
+      { value: `${N.webPartHours} Std.`, text: `für ein neues Webpart, meist ${N.webPartDays} Tage` },
       { value: `${N.firstAppHours} Std.`, text: "für die erste Version einer internen App" },
       { value: `≤ ${N.changeHours} Std.`, text: "für die meisten Änderungswünsche" },
     ],
@@ -766,6 +775,21 @@ const de = {
    * `lib/landing-pages.ts`'s registry, to add a page.
    */
   landingPages: {
+    /** On the web parts page. The same web parts the blog lists, plus the calendar from the services. */
+    examples: {
+      title: "Was ein Webpart sein kann",
+      intro: "Solche Bausteine haben wir für eine Organisation in Deutschland gebaut. Den Kalender können Sie hier ausprobieren.",
+      items: [
+        { title: "Hauptnavigation", text: "Alle wichtigen Seiten in einem Menü." },
+        { title: "News-Übersicht", text: "Neue Beiträge mit Bereich und Datum." },
+        { title: "Kalender", text: "Termine aus Ihren Listen, nach Bereich gefiltert." },
+        { title: "Organigramm", text: "Zeigt, wer zu welchem Team gehört." },
+        { title: "Personenverzeichnis", text: "Kolleginnen und Kollegen suchen und finden." },
+        { title: "Jubiläen", text: "Zeigt, wer ein Jubiläum feiert." },
+        { title: "Umfragen", text: "Eine kurze Frage, direkt im Intranet beantwortet." },
+        { title: "Video-Karussell", text: "Mehrere Videos in einem Baustein." },
+      ],
+    },
     sharepointWebparts: {
       slug: "sharepoint-webparts-entwickeln-lassen",
       meta: {
@@ -795,6 +819,31 @@ const de = {
       cta: "Webpart kostenlos neu gestalten lassen",
       subject: "Kleine Aufgabe gratis – SharePoint Webparts",
       body: "Hallo Coditu,\n\nbitte gestalten Sie dieses Webpart kostenlos neu (Screenshot im Anhang).\n\nWas uns daran stört:\n\n",
+      faq: {
+        title: "Fragen zu SharePoint-Webparts",
+        items: [
+          {
+            question: "Reicht nicht ein Standard-Webpart?",
+            answer: "Oft ja. Für Text, Bilder, Links und einfache News reichen die Webparts, die SharePoint mitbringt. Dann sagen wir Ihnen das. Ein eigenes Webpart lohnt sich, wenn die Einstellungen nicht mehr reichen.",
+          },
+          {
+            question: "Brauchen wir eine zusätzliche Microsoft-Lizenz?",
+            answer: "Nein. Die Webparts laufen in Ihrem bestehenden SharePoint Online. Weitere Kosten entstehen nur, wenn ein Webpart einen externen Dienst nutzt.",
+          },
+          {
+            question: "Wovon hängt der Aufwand ab?",
+            answer: "Vor allem von den Daten, den Einstellungen, der Gestaltung, der Bedienung, den Rechten und der Zahl der Sprachen. Inhalte aus einer Liste zu zeigen, geht schneller als mehrere Quellen zu verbinden.",
+          },
+          {
+            question: "Was müssen wir bei uns vorbereiten?",
+            answer: "Eine Skizze oder einen Screenshot. Und jemanden mit Admin-Rechten, der das fertige Paket im App-Katalog Ihres SharePoint freigibt.",
+          },
+          {
+            question: "Geht das auch mit SharePoint Server im eigenen Rechenzentrum?",
+            answer: "Unsere Webparts bauen wir für SharePoint Online. Wenn Sie SharePoint Server selbst betreiben, sprechen Sie uns bitte zuerst an.",
+          },
+        ],
+      },
     },
     spfxDeveloper: {
       slug: "spfx-entwickler",
@@ -816,8 +865,8 @@ const de = {
           text: "Jede Woche zeigen wir, was fertig ist, auf einem gemeinsamen Board. Sie sagen, was sich ändern soll.",
         },
         {
-          title: "Berlin · Kairo",
-          text: "Ihr fester Ansprechpartner sitzt in Berlin. Zwischen Berlin und Kairo liegt höchstens eine Stunde Zeitunterschied.",
+          title: "Mit den Rechten der Person",
+          text: "Ein SPFx-Webpart läuft direkt auf Ihrer SharePoint-Seite. Es zeigt nur, was die angemeldete Person sehen darf.",
         },
       ],
       proofLabel: "Aus einem echten Projekt",
@@ -825,6 +874,23 @@ const de = {
       cta: "Kleine Aufgabe gratis sichern",
       subject: "Kleine Aufgabe gratis – SPFx",
       body: "Hallo Coditu,\n\nunsere kleine Aufgabe (ein Screen oder eine Funktion):\n\n\nWo sie laufen soll (z. B. SharePoint):\n",
+      faq: {
+        title: "Fragen zu SPFx",
+        items: [
+          {
+            question: "Was ist SPFx?",
+            answer: "SPFx steht für SharePoint Framework. Damit baut man eigene Webparts für SharePoint Online. Es ist das Entwicklungsmodell von Microsoft.",
+          },
+          {
+            question: "Wann lohnt sich eine eigene Entwicklung?",
+            answer: "Wenn Daten an mehreren Orten liegen, wenn eigene Filter oder Freigaben nötig sind oder wenn dieselbe Lösung auf vielen Seiten gebraucht wird.",
+          },
+          {
+            question: "Welche Wartung braucht ein SPFx-Webpart?",
+            answer: "Microsoft entwickelt SPFx weiter. Ein eigenes Webpart sollte deshalb von Zeit zu Zeit auf eine neue Version gebracht werden. Auch die Barrierefreiheit muss mitgebaut und geprüft werden.",
+          },
+        ],
+      },
     },
     berlin: {
       slug: "sharepoint-entwicklung-berlin",
@@ -834,26 +900,43 @@ const de = {
       },
       title: "SharePoint-Entwicklung Berlin",
       intro:
-        "Auf der Suche nach SharePoint- oder SPFx-Entwicklung mit einem Ansprechpartner in Berlin? Ihr fester Kontakt sitzt in Berlin, das Entwicklungsteam arbeitet remote aus Kairo – als ein Team, nicht als Subunternehmer.",
+        "SharePoint- und SPFx-Entwicklung mit einem festen Kontakt in Berlin. Entwickelt wird in Kairo, von unserem eigenen Team.",
       points: [
         {
           title: "Ansprechpartner in Berlin",
-          text: "Adam Nafie ist Ihr fester Ansprechpartner, von der ersten Skizze bis zum Betrieb danach.",
+          text: "Adam Nafie ist Ihr fester Kontakt, vom ersten Gespräch bis nach dem Start.",
         },
         {
-          title: "Wöchentliche Sprints",
-          text: "Jede Woche zeigen wir, was fertig ist, auf einem gemeinsamen Board. Sie sagen, was sich ändern soll.",
+          title: "Deutsch oder Englisch",
+          text: "Gespräche führen wir in der Sprache, die Ihnen lieber ist.",
         },
         {
-          title: "Ein Team, keine Subunternehmer",
-          text: "Dieselben Leute von der ersten Skizze bis zum Betrieb danach. Nichts wird weitergereicht.",
+          title: "Höchstens eine Stunde Unterschied",
+          text: "Berlin und Kairo liegen zeitlich nah beieinander. Das macht kurze Rückfragen einfach.",
         },
       ],
       proofLabel: "Aus einem echten Projekt",
-      priceLine: "Der Preis richtet sich nach dem Aufwand – unsere Sätze liegen unter dem deutschen Marktdurchschnitt.",
+      priceLine: "Sie bekommen vor dem Start eine Schätzung. Unsere Sätze liegen unter dem deutschen Marktdurchschnitt.",
       cta: "Kleine Aufgabe gratis sichern",
       subject: "Kleine Aufgabe gratis – Berlin",
       body: "Hallo Coditu,\n\nunsere kleine Aufgabe (ein Screen oder eine Funktion):\n\n\nWo sie laufen soll (z. B. SharePoint):\n",
+      faq: {
+        title: "Fragen aus Berlin",
+        items: [
+          {
+            question: "Wer entwickelt unsere Lösung?",
+            answer: "Unser eigenes Team in Kairo. Wir geben keine Arbeit an Subunternehmer weiter.",
+          },
+          {
+            question: "Wie fangen wir an?",
+            answer: "Schicken Sie uns eine Skizze, ein Foto oder ein paar Sätze. Danach klären wir im Gespräch, was Sie brauchen.",
+          },
+          {
+            question: "Bauen Sie auch etwas anderes als SharePoint?",
+            answer: "Ja. Wir bauen auch interne Apps, Websites und Frontends und betreuen sie nach dem Start.",
+          },
+        ],
+      },
     },
     bavaria: {
       slug: "sharepoint-entwicklung-bayern",
@@ -864,55 +947,89 @@ const de = {
       },
       title: "SharePoint-Entwicklung Bayern",
       intro:
-        "Auf der Suche nach SharePoint- oder SPFx-Entwicklung für Ihr Unternehmen in Bayern? Wir bauen Webparts, interne Apps und Websites – als ein Team, von der ersten Skizze bis zum Betrieb danach.",
+        "Webparts, interne Apps und Websites für Ihr Unternehmen in Bayern. Mit einer Schätzung vor dem Start und auf Wunsch zum Festpreis.",
       points: [
         {
-          title: "Förderfähig über Digitalbonus.Bayern",
-          text: "Für bayerische KMU mit bis zu 249 Mitarbeitenden gibt es das öffentliche Förderprogramm Digitalbonus.Bayern, das noch bis Ende 2027 läuft. Ob Ihr Projekt förderfähig ist, prüfen Sie direkt beim Freistaat Bayern.",
+          title: "Förderung prüfen: Digitalbonus.Bayern",
+          text: "Für kleine und mittlere Unternehmen in Bayern gibt es ein öffentliches Förderprogramm. Ob Ihr Projekt passt, entscheidet der Freistaat Bayern.",
         },
         {
-          title: "Wöchentliche Sprints",
-          text: "Jede Woche zeigen wir, was fertig ist, auf einem gemeinsamen Board. Sie sagen, was sich ändern soll.",
+          title: "Festpreis oder Stunden",
+          text: "Sie wählen: ein Festpreis je Webpart oder Projekt, oder eine Abrechnung nach Stunden.",
         },
         {
-          title: "Berlin · Kairo",
-          text: "Ihr fester Ansprechpartner sitzt in Berlin. Zwischen Berlin und Kairo liegt höchstens eine Stunde Zeitunterschied.",
+          title: "Klein anfangen",
+          text: `Beginnen Sie mit einem einzelnen Webpart. Ein neues braucht bei uns meist ${N.webPartHours} Stunden.`,
         },
       ],
       proofLabel: "Aus einem echten Projekt",
-      priceLine: "Der Preis richtet sich nach dem Aufwand – unsere Sätze liegen unter dem deutschen Marktdurchschnitt.",
+      priceLine: "Der Aufwand bestimmt den Preis. Im Vergleich zum deutschen Marktdurchschnitt liegen unsere Sätze darunter.",
       cta: "Kleine Aufgabe gratis sichern",
       subject: "Kleine Aufgabe gratis – Bayern",
       body: "Hallo Coditu,\n\nunsere kleine Aufgabe (ein Screen oder eine Funktion):\n\n\nWo sie laufen soll (z. B. SharePoint):\n",
+      faq: {
+        title: "Fragen aus Bayern",
+        items: [
+          {
+            question: "Können wir für das Projekt eine Förderung bekommen?",
+            answer: "Vielleicht. Digitalbonus.Bayern richtet sich an Unternehmen mit bis zu 249 Mitarbeitenden und läuft bis Ende 2027. Bitte prüfen Sie die aktuellen Bedingungen direkt beim Freistaat Bayern, bevor Sie ein Projekt starten.",
+          },
+          {
+            question: "Was kostet eine Änderung nach dem Start?",
+            answer: `Die meisten Änderungswünsche brauchen höchstens ${N.changeHours} Stunden Arbeit. Abgerechnet wird pro Anfrage.`,
+          },
+          {
+            question: "Gibt es bei größeren Projekten Rabatt?",
+            answer: "Ja. Dazu kommen kleine Extras. Was das für Ihr Projekt heißt, besprechen wir vor dem Start.",
+          },
+        ],
+      },
     },
     nrw: {
       slug: "sharepoint-entwicklung-nrw",
       meta: {
         title: "SharePoint-Entwicklung Nordrhein-Westfalen",
-        description: "SharePoint- und SPFx-Entwicklung für Unternehmen in Nordrhein-Westfalen. Wöchentliche Sprints, zu Sätzen unter dem deutschen Marktdurchschnitt.",
+        description: "SharePoint- und SPFx-Entwicklung für Unternehmen in Nordrhein-Westfalen. Komplett online, mit einem gemeinsamen Board und Ergebnissen jede Woche.",
       },
       title: "SharePoint-Entwicklung Nordrhein-Westfalen",
       intro:
-        "Auf der Suche nach SharePoint- oder SPFx-Entwicklung für Ihr Unternehmen in Nordrhein-Westfalen? Wir bauen Webparts, interne Apps und Websites – als ein Team, von der ersten Skizze bis zum Betrieb danach.",
+        "SharePoint-Webparts, interne Apps und Websites für Unternehmen in Nordrhein-Westfalen. Die Zusammenarbeit läuft komplett online.",
       points: [
         {
-          title: "Remote aus Berlin und Kairo",
-          text: "Kein Pendeln für einen Vor-Ort-Termin nötig: Ihr fester Ansprechpartner sitzt in Berlin, das Team arbeitet remote aus Kairo – für Unternehmen in ganz Nordrhein-Westfalen.",
+          title: "Ohne Anfahrt",
+          text: "Gespräche und Feedback laufen online. Ihr Ansprechpartner sitzt in Berlin, das Entwicklungsteam in Kairo.",
         },
         {
-          title: "Wöchentliche Sprints",
-          text: "Jede Woche zeigen wir, was fertig ist, auf einem gemeinsamen Board. Sie sagen, was sich ändern soll.",
+          title: "Ein Board für alle Beteiligten",
+          text: "Jede Aufgabe steht auf einem gemeinsamen Board. Sie sehen, was entsteht und was auf Ihre Antwort wartet.",
         },
         {
-          title: "Ein Team, keine Subunternehmer",
-          text: "Dieselben Leute von der ersten Skizze bis zum Betrieb danach. Nichts wird weitergereicht.",
+          title: "Ein Baustein, viele Seiten",
+          text: "Ihre Redaktion setzt ein Webpart auf jeder Seite ein und passt es über die Einstellungen an.",
         },
       ],
       proofLabel: "Aus einem echten Projekt",
-      priceLine: "Der Preis richtet sich nach dem Aufwand – unsere Sätze liegen unter dem deutschen Marktdurchschnitt.",
+      priceLine: "Abgerechnet wird nach Aufwand, zu Sätzen unter dem deutschen Marktdurchschnitt.",
       cta: "Kleine Aufgabe gratis sichern",
       subject: "Kleine Aufgabe gratis – NRW",
       body: "Hallo Coditu,\n\nunsere kleine Aufgabe (ein Screen oder eine Funktion):\n\n\nWo sie laufen soll (z. B. SharePoint):\n",
+      faq: {
+        title: "Fragen aus Nordrhein-Westfalen",
+        items: [
+          {
+            question: "Wie oft sehen wir Ergebnisse?",
+            answer: "Jede Woche. Wir arbeiten in wöchentlichen Sprints und zeigen Ihnen am Ende, was fertig ist.",
+          },
+          {
+            question: "Wo liegen unsere Daten?",
+            answer: "In Ihrem eigenen Microsoft 365 und SharePoint. Wir betreiben dafür keine eigenen Server.",
+          },
+          {
+            question: "Sind wir danach an Sie gebunden?",
+            answer: "Nein. Code und Dokumentation gehören Ihnen. Damit kann auch jemand anderes weiterarbeiten.",
+          },
+        ],
+      },
     },
   },
 
@@ -935,7 +1052,7 @@ const de = {
       {
         question: "Wie schnell gibt es eine erste Version?",
         answer:
-          `Ein neuer Webpart braucht meist ${N.webPartDays} Tage. Auch die erste Version einer internen App steht in ${N.firstVersionDays} Tagen.`,
+          `Ein neues Webpart braucht meist ${N.webPartDays} Tage. Auch die erste Version einer internen App steht in ${N.firstVersionDays} Tagen.`,
       },
       {
         question: "Arbeiten Sie nur mit SharePoint und Microsoft 365?",

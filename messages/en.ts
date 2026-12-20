@@ -304,10 +304,19 @@ const en: Messages = {
     /** The steps are on the web parts service page; this id is the link target. */
     stepsId: "how-it-works",
     stepsTitle: "How it works",
+    stepsIntro:
+      "We redesign the first web part for free, in up to 3 days. If you like it, we renew the rest of your intranet step by step.",
     steps: [
-      { title: "Send a screenshot", text: "A picture of one old web part is enough to start." },
-      { title: "We redesign it for free", text: "We redesign it and show you the result, in up to 3 days." },
-      { title: "We modernise the rest", text: "If you like it, we renew the rest of your intranet step by step." },
+      { title: "Sketch or screenshot", text: "A picture of the old web part or a photo of the whiteboard is enough to start." },
+      { title: "Estimate", text: "You get an estimate before we start. Then you decide." },
+      {
+        title: "Build and test",
+        text: `A new web part usually takes ${N.webPartHours} hours. We test it with your real content and permissions.`,
+      },
+      {
+        title: "Approve and add",
+        text: "Someone with admin rights approves the package in the app catalogue. Your editors then add the web part to any page.",
+      },
     ],
     cta: "Get one web part redesigned free",
     fine: "Your free small task · 1 per client · in up to 3 days",
@@ -638,6 +647,20 @@ const en: Messages = {
   // figures: see "Prices" in docs/02-POSITIONING.md for why the site states
   // only that rates are below the German market average, never a number.
   landingPages: {
+    examples: {
+      title: "What a web part can be",
+      intro: "We have built blocks like these for an organisation in Germany. You can try the calendar here.",
+      items: [
+        { title: "Main navigation", text: "All the important pages in one menu." },
+        { title: "News overview", text: "New posts with their area and date." },
+        { title: "Calendar", text: "Events from your lists, filtered by area." },
+        { title: "Organisation chart", text: "Shows who belongs to which team." },
+        { title: "People directory", text: "Search for colleagues and find them." },
+        { title: "Anniversaries", text: "Shows who is celebrating one." },
+        { title: "Polls", text: "A short question, answered right on the intranet." },
+        { title: "Video carousel", text: "Several videos in one block." },
+      ],
+    },
     sharepointWebparts: {
       slug: "sharepoint-web-parts-development",
       meta: {
@@ -667,6 +690,31 @@ const en: Messages = {
       cta: "Get one web part redesigned free",
       subject: "Free small task – SharePoint Web Parts",
       body: "Hello Coditu,\n\nplease redesign this web part for free (screenshot attached).\n\nWhat bothers us about it:\n\n",
+      faq: {
+        title: "Questions about SharePoint web parts",
+        items: [
+          {
+            question: "Isn't a standard web part enough?",
+            answer: "Often it is. For text, images, links and simple news, the web parts that come with SharePoint will do. If so, we tell you. A custom web part pays off once the settings no longer go far enough.",
+          },
+          {
+            question: "Do we need an extra Microsoft licence?",
+            answer: "No. The web parts run in your existing SharePoint Online. Further costs only arise if a web part uses an external service.",
+          },
+          {
+            question: "What decides how much work it is?",
+            answer: "Mainly the data, the settings, the design, the controls, the permissions and the number of languages. Showing content from one list is quicker than connecting several sources.",
+          },
+          {
+            question: "What do we need to prepare?",
+            answer: "A sketch or a screenshot. And someone with admin rights who approves the finished package in your SharePoint app catalogue.",
+          },
+          {
+            question: "Does this work with SharePoint Server in our own data centre?",
+            answer: "We build our web parts for SharePoint Online. If you run SharePoint Server yourselves, please talk to us first.",
+          },
+        ],
+      },
     },
     spfxDeveloper: {
       slug: "spfx-developer",
@@ -687,8 +735,8 @@ const en: Messages = {
           text: "Every week we show what's done, on a shared board. You tell us what should change.",
         },
         {
-          title: "Berlin · Cairo",
-          text: "Your fixed contact is based in Berlin. Berlin and Cairo are at most one hour apart.",
+          title: "With each person's permissions",
+          text: "An SPFx web part runs right on your SharePoint page. It only shows what the signed-in person is allowed to see.",
         },
       ],
       proofLabel: "From a real project",
@@ -696,6 +744,23 @@ const en: Messages = {
       cta: "Try us free with a small task",
       subject: "Free small task – SPFx",
       body: "Hello Coditu,\n\nOur small task (one screen or one feature):\n\n\nWhere it should run (e.g. SharePoint):\n",
+      faq: {
+        title: "Questions about SPFx",
+        items: [
+          {
+            question: "What is SPFx?",
+            answer: "SPFx stands for SharePoint Framework. It is used to build custom web parts for SharePoint Online, and it is Microsoft's own development model.",
+          },
+          {
+            question: "When is custom development worth it?",
+            answer: "When data sits in several places, when you need your own filters or approvals, or when many pages need the same solution.",
+          },
+          {
+            question: "What upkeep does an SPFx web part need?",
+            answer: "Microsoft keeps developing SPFx. A custom web part should therefore be moved to a newer version from time to time. Accessibility also has to be built in and checked.",
+          },
+        ],
+      },
     },
     berlin: {
       slug: "sharepoint-development-berlin",
@@ -705,26 +770,43 @@ const en: Messages = {
       },
       title: "SharePoint Development Berlin",
       intro:
-        "Looking for SharePoint or SPFx development with a contact based in Berlin? Your fixed contact sits in Berlin; the development team works remotely from Cairo — as one team, not a subcontractor.",
+        "SharePoint and SPFx development with a fixed contact in Berlin. The building happens in Cairo, by our own team.",
       points: [
         {
           title: "A contact based in Berlin",
-          text: "Adam Nafie is your fixed contact, from the first sketch to the operation after.",
+          text: "Adam Nafie is your fixed contact, from the first call until after launch.",
         },
         {
-          title: "Weekly sprints",
-          text: "Every week we show what's done, on a shared board. You tell us what should change.",
+          title: "German or English",
+          text: "We hold calls in whichever language you prefer.",
         },
         {
-          title: "One team, no subcontractors",
-          text: "The same people from the first sketch to the operation after. Nothing gets handed off.",
+          title: "At most one hour apart",
+          text: "Berlin and Cairo are close on the clock. That keeps quick questions easy.",
         },
       ],
       proofLabel: "From a real project",
-      priceLine: "The price depends on the amount of work — our rates sit below the German market average.",
+      priceLine: "You get an estimate before we start. Our rates sit below the German market average.",
       cta: "Try us free with a small task",
       subject: "Free small task – Berlin",
       body: "Hello Coditu,\n\nOur small task (one screen or one feature):\n\n\nWhere it should run (e.g. SharePoint):\n",
+      faq: {
+        title: "Questions from Berlin",
+        items: [
+          {
+            question: "Who builds our solution?",
+            answer: "Our own team in Cairo. We do not pass work on to subcontractors.",
+          },
+          {
+            question: "How do we begin?",
+            answer: "Send us a sketch, a photo or a few sentences. On a call we then work out what you need.",
+          },
+          {
+            question: "Do you build anything other than SharePoint?",
+            answer: "Yes. We also build internal apps, websites and frontends, and look after them after launch.",
+          },
+        ],
+      },
     },
     bavaria: {
       slug: "sharepoint-development-bavaria",
@@ -735,55 +817,89 @@ const en: Messages = {
       },
       title: "SharePoint Development Bavaria",
       intro:
-        "Looking for SharePoint or SPFx development for your company in Bavaria? We build web parts, internal apps and websites — as one team, from the first sketch to the operation after.",
+        "Web parts, internal apps and websites for your company in Bavaria. With an estimate before we start and a fixed price if you want one.",
       points: [
         {
-          title: "Eligible for Digitalbonus.Bayern funding",
-          text: "Bavarian SMEs with up to 249 staff can apply for the public Digitalbonus.Bayern grant, which runs until the end of 2027. Check whether your project qualifies directly with the Free State of Bavaria.",
+          title: "Check the funding: Digitalbonus.Bayern",
+          text: "There is a public funding programme for small and medium-sized companies in Bavaria. The Free State of Bavaria decides whether your project qualifies.",
         },
         {
-          title: "Weekly sprints",
-          text: "Every week we show what's done, on a shared board. You tell us what should change.",
+          title: "Fixed price or hours",
+          text: "You choose: a fixed price per web part or project, or billing by the hour.",
         },
         {
-          title: "Berlin · Cairo",
-          text: "Your fixed contact is based in Berlin. Berlin and Cairo are at most one hour apart.",
+          title: "Start small",
+          text: `Begin with a single web part. A new one usually takes us ${N.webPartHours} hours.`,
         },
       ],
       proofLabel: "From a real project",
-      priceLine: "The price depends on the amount of work — our rates sit below the German market average.",
+      priceLine: "The amount of work sets the price. Compared with the German market average, our rates are lower.",
       cta: "Try us free with a small task",
       subject: "Free small task – Bavaria",
       body: "Hello Coditu,\n\nOur small task (one screen or one feature):\n\n\nWhere it should run (e.g. SharePoint):\n",
+      faq: {
+        title: "Questions from Bavaria",
+        items: [
+          {
+            question: "Can we get funding for the project?",
+            answer: "Maybe. Digitalbonus.Bayern is for companies with up to 249 staff and runs until the end of 2027. Please check the current conditions directly with the Free State of Bavaria before you start a project.",
+          },
+          {
+            question: "What does a change cost after launch?",
+            answer: `Most change requests take at most ${N.changeHours} hours of work. We bill per request.`,
+          },
+          {
+            question: "Is there a discount on larger projects?",
+            answer: "Yes, along with small extras. We talk through what that means for your project before we start.",
+          },
+        ],
+      },
     },
     nrw: {
       slug: "sharepoint-development-nrw",
       meta: {
         title: "SharePoint Development North Rhine-Westphalia",
-        description: "SharePoint and SPFx development for companies in North Rhine-Westphalia. Weekly sprints, at rates below the German market average.",
+        description: "SharePoint and SPFx development for companies in North Rhine-Westphalia. Entirely online, with a shared board and results every week.",
       },
       title: "SharePoint Development North Rhine-Westphalia",
       intro:
-        "Looking for SharePoint or SPFx development for your company in North Rhine-Westphalia? We build web parts, internal apps and websites — as one team, from the first sketch to the operation after.",
+        "SharePoint web parts, internal apps and websites for companies in North Rhine-Westphalia. We work together entirely online.",
       points: [
         {
-          title: "Remote from Berlin and Cairo",
-          text: "No travel needed for an on-site visit: your fixed contact is based in Berlin, the team works remotely from Cairo — for companies across North Rhine-Westphalia.",
+          title: "No travel",
+          text: "Calls and feedback happen online. Your contact is based in Berlin, the development team in Cairo.",
         },
         {
-          title: "Weekly sprints",
-          text: "Every week we show what's done, on a shared board. You tell us what should change.",
+          title: "One board for everyone involved",
+          text: "Every task sits on a shared board. You see what is being built and what is waiting for your answer.",
         },
         {
-          title: "One team, no subcontractors",
-          text: "The same people from the first sketch to the operation after. Nothing gets handed off.",
+          title: "One block, many pages",
+          text: "Your editors place a web part on any page and adjust it through its settings.",
         },
       ],
       proofLabel: "From a real project",
-      priceLine: "The price depends on the amount of work — our rates sit below the German market average.",
+      priceLine: "We bill by effort, at rates below the German market average.",
       cta: "Try us free with a small task",
       subject: "Free small task – NRW",
       body: "Hello Coditu,\n\nOur small task (one screen or one feature):\n\n\nWhere it should run (e.g. SharePoint):\n",
+      faq: {
+        title: "Questions from North Rhine-Westphalia",
+        items: [
+          {
+            question: "How often do we see results?",
+            answer: "Every week. We work in weekly sprints and show you what is done at the end of each one.",
+          },
+          {
+            question: "Where is our data kept?",
+            answer: "In your own Microsoft 365 and SharePoint. We run no servers of our own for it.",
+          },
+          {
+            question: "Are we tied to you afterwards?",
+            answer: "No. The code and the documentation are yours. Someone else can carry on with them.",
+          },
+        ],
+      },
     },
   },
 

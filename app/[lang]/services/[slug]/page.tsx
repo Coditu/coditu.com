@@ -3,10 +3,11 @@ import { notFound } from "next/navigation";
 
 import { RevealScope } from "@/components/motion/reveal-scope.client";
 import { Container } from "@/components/site/container";
+import { FaqList } from "@/components/site/faq";
 import { WebPartDetails } from "@/components/site/web-part-details";
 import { ButtonLink } from "@/components/ui/button";
 import { BOOKING_URL, CONTACT_EMAIL } from "@/lib/site-config";
-import { allLandingParams, findLanding, landingPaths } from "@/lib/landing-pages";
+import { allLandingParams, findLanding, landingPaths, type LandingKey } from "@/lib/landing-pages";
 import { getMessages, hasLocale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
 import { cn } from "@/lib/utils";
@@ -27,21 +28,29 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/services/[
   return pageMetadata(lang, landingPaths(key), { title: page.meta.title, description: page.meta.description });
 }
 
+/** Which of the intranet project's real numbers (messages `intranetProject.facts`) each page shows. */
+const PROOF: Record<LandingKey, number[]> = {
+  sharepointWebparts: [0, 1, 2, 3],
+  spfxDeveloper: [0, 1],
+  berlin: [0, 3],
+  bavaria: [1, 3],
+  nrw: [2, 3],
+};
+
 /**
  * Keyword landing pages — docs/02-POSITIONING.md "Search" phase 2. One page
  * per real search phrase (playbook move #7), content drawn only from facts
  * already published elsewhere (servicesSection, intranetProject) — see
  * messages/de.ts "landingPages" doc comment. No price figures: see "Prices"
- * in docs/02-POSITIONING.md. The web parts page also carries the intranet
- * project and how it works; `<RevealScope>` is the only client JS, for that.
+ * in docs/02-POSITIONING.md. No two pages share a sentence
+ * (tests/landing-pages.test.ts). The web parts page also carries examples, the
+ * steps and the intranet project.
  */
 export default async function LandingPage({ params }: PageProps<"/[lang]/services/[slug]">) {
   const { lang, key, t, page: p } = await resolve(params);
   const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(p.subject)}&body=${encodeURIComponent(p.body)}`;
   const isWebParts = key === "sharepointWebparts";
-  // The intranet project's real numbers: all of them on the page that tells
-  // that project, the two most relevant to a single web part elsewhere.
-  const proof = isWebParts ? t.intranetProject.facts : t.intranetProject.facts.slice(0, 2);
+  const proof = PROOF[key].map((i) => t.intranetProject.facts[i]);
 
   return (
     <Container className="py-16 md:py-24">
@@ -50,7 +59,7 @@ export default async function LandingPage({ params }: PageProps<"/[lang]/service
         <p className="max-w-[46ch] text-lead text-ink-muted lg:col-span-5">{p.intro}</p>
       </div>
 
-      <ul className="mt-12 grid gap-4 border-t border-ink pt-8 @min-[36rem]:grid-cols-3">
+      <ul className="mt-12 grid gap-4 border-t border-ink pt-8 md:grid-cols-3">
         {p.points.map((point) => (
           <li key={point.title} className="flex flex-col gap-2 border border-line bg-surface px-5 py-5">
             <span className="text-[16px] font-bold">{point.title}</span>
@@ -82,12 +91,15 @@ export default async function LandingPage({ params }: PageProps<"/[lang]/service
         )}
       </div>
 
-      {isWebParts && (
-        <>
-          <WebPartDetails locale={lang} />
-          <RevealScope />
-        </>
-      )}
+      {isWebParts && <WebPartDetails locale={lang} />}
+
+      <section aria-labelledby="faq-title" className="mt-16 md:mt-24">
+        <h2 id="faq-title" className="text-h2">
+          {p.faq.title}
+        </h2>
+        <FaqList locale={lang} items={p.faq.items} />
+      </section>
+      <RevealScope />
     </Container>
   );
 }

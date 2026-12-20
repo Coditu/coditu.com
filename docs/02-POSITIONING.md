@@ -115,11 +115,20 @@ Revised 2026-12-20: shorter, with proof early.
 
 | Content | Now on |
 |---|---|
-| Intranet: three steps, news desk mockup, three trust points | web parts service page |
+| Intranet: steps (now four), news desk mockup, three trust points | web parts service page |
 | "Ein Intranet, Woche für Woche gebaut": title block, all four numbers, what we built, drawing | web parts service page |
 | Security: four points and the drawing | the security page |
 
 **Project cards have no links** until the client approves their project page (below).
+
+## Service pages
+
+Five, one per search phrase. **No two share a sentence** (`tests/landing-pages.test.ts`), so each
+region has its own angle: Berlin the local contact, Bayern funding and fixed prices, NRW working
+together online. Regional facts are only those already published: no offices, visits or clients
+claimed there. Every page has its own short FAQ. The web parts page also has examples with the
+working calendar, the four steps, the news desk and the intranet project. Funding wording stays
+"check with the Free State of Bavaria": we do not promise a grant.
 
 ## Project pages
 

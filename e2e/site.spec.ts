@@ -39,6 +39,12 @@ const LANDING_PAGES = [
     subject: { de: "Kleine Aufgabe gratis – Bayern", en: "Free small task – Bavaria" },
     cta: { de: "Kleine Aufgabe gratis sichern", en: "Try us free with a small task" },
   },
+  {
+    slug: { de: "sharepoint-entwicklung-nrw", en: "sharepoint-development-nrw" },
+    title: { de: "SharePoint-Entwicklung Nordrhein-Westfalen", en: "SharePoint Development North Rhine-Westphalia" },
+    subject: { de: "Kleine Aufgabe gratis – NRW", en: "Free small task – NRW" },
+    cta: { de: "Kleine Aufgabe gratis sichern", en: "Try us free with a small task" },
+  },
 ] as const;
 
 /** The blog index exists in both languages today; same shape as everything else checked here. */
@@ -415,7 +421,14 @@ for (const { lang, home, imprint, privacy, security } of LANGS) {
 
     test("web parts page: the steps, the news desk and the project that left the home page", async ({ page }) => {
       await page.goto(`/${lang}/services/${LANDING_PAGES[0].slug[lang]}`);
-      await expect(page.locator('section[aria-labelledby="steps-title"] li')).toHaveCount(3);
+      await expect(page.locator('section[aria-labelledby="steps-title"] li')).toHaveCount(4);
+
+      // The calendar example really filters.
+      const examples = page.locator('section[aria-labelledby="examples-title"]');
+      await expect(examples.locator("li h3")).toHaveCount(8);
+      const filter = examples.getByRole("button", { name: lang === "de" ? "Verwaltung" : "Admin", exact: true });
+      await filter.click();
+      await expect(filter).toHaveAttribute("aria-pressed", "true");
 
       // The published post shows on the live intranet.
       const desk = page.locator('section[aria-labelledby="news-desk-title"]');
@@ -520,7 +533,7 @@ for (const { lang, home, imprint, privacy, security } of LANGS) {
     });
 
     for (const entry of LANDING_PAGES) {
-      test(`keyword landing page: ${entry.title.en} — three points, real proof stats, a priced CTA`, async ({ page }) => {
+      test(`keyword landing page: ${entry.title.en} — three points, real proof stats, a priced CTA, a FAQ`, async ({ page }) => {
         await page.goto(`/${lang}/services/${entry.slug[lang]}`);
         await expect(page.locator("h1")).toHaveText(entry.title[lang]);
 
@@ -529,7 +542,15 @@ for (const { lang, home, imprint, privacy, security } of LANGS) {
 
         const proof = page.locator("main ul").nth(1).locator("li");
         await expect(proof).toHaveCount(entry === LANDING_PAGES[0] ? 4 : 2);
-        await expect(proof.nth(0)).toContainText("40");
+        await expect(proof.nth(0)).toContainText(/\d/);
+
+        const faq = page.locator('section[aria-labelledby="faq-title"]');
+        const questions = (await faq.locator("summary").allInnerTexts()).map((q) => q.trim());
+        expect(questions.length).toBeGreaterThanOrEqual(3);
+        const ld = JSON.parse((await faq.locator('script[type="application/ld+json"]').textContent())!);
+        expect(ld.mainEntity.map((q: { name: string }) => q.name)).toEqual(questions);
+        await page.emulateMedia({ reducedMotion: "reduce" });
+        expect(await audit(page)).toEqual([]);
 
         const subject = encodeURIComponent(entry.subject[lang]);
         await expect(page.locator(`main a[href^="mailto:contact@coditu.com?subject=${subject}&"]`)).toHaveText(entry.cta[lang]);
