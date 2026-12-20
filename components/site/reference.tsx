@@ -1,13 +1,15 @@
+import { textLink } from "@/components/ui/button";
 import { Tag } from "@/components/ui/tag";
 import { getMessages, type Locale } from "@/lib/i18n";
+import { isApproved, projectPaths } from "@/lib/projects";
 
 import { Container } from "./container";
 import { SectionHeader } from "./section-header";
 
 /**
  * Our projects: up to three cards, the key fact before the text, then two
- * smaller projects as a compact list. The cards have no links until the client
- * has approved the project pages. Spec: data-display.md (card, tag),
+ * smaller projects as a compact list. A card links to its project page only once
+ * the client has approved it (lib/projects.ts). Spec: data-display.md (card, tag),
  * page-sections.md (section header).
  */
 export function Reference({ locale }: { locale: Locale }) {
@@ -30,6 +32,11 @@ export function Reference({ locale }: { locale: Locale }) {
               <Tag>{card.kind}</Tag>
               <h3 className="text-h3">{card.fact}</h3>
               <p className="text-[15px] leading-normal text-ink-muted">{card.text}</p>
+              {card.project && isApproved(card.project) && (
+                <a href={projectPaths(card.project)[locale]} aria-label={`${r.cardLink}: ${card.kind}`} className={textLink}>
+                  {r.cardLink}
+                </a>
+              )}
             </li>
           ))}
         </ul>

@@ -119,8 +119,22 @@ Revised 2026-12-20: shorter, with proof early.
 | "Ein Intranet, Woche für Woche gebaut": title block, all four numbers, what we built, drawing | web parts service page |
 | Security: four points and the drawing | the security page |
 
-**Project cards have no links**, and use only facts already public here, until the client approves
-the project pages. Onboarding is not a card yet: the team has to confirm what may be said about it.
+**Project cards have no links** until the client approves their project page (below).
+
+## Project pages
+
+One template (`app/[lang]/projects/[slug]/page.tsx`): factual title, area / timeframe / tools,
+problem, solution with a coded mockup, results, call to action. Three pages: news app, editorial
+plan, onboarding checklist (described as a prototype).
+
+- **Hidden until approved.** `lib/projects.ts` → `approved` is the one switch per page. While it is
+  `false` the page exists only in `next dev` and on previews, is `noindex`, unlinked and not in the
+  sitemap; every other build leaves it out. Set to `true`, it goes live, into the sitemap, and its
+  homepage card links to it. Only after the client has agreed.
+- **Anonymous by decision (2026-12-20).** No client name, no real app names, departments, texts or
+  data from the project, on these pages or in any mockup on the site. `tests/projects.test.ts`
+  keeps the names that were removed from coming back.
+- **Results** (`ClientResults`) show only entries with `confirmed: true`. Estimates never go in.
 
 The slider is the strongest two seconds on the site: it makes the problem visceral before a word is
 read. It was buried.

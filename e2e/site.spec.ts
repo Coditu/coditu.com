@@ -431,6 +431,36 @@ for (const { lang, home, imprint, privacy, security } of LANGS) {
       }
     });
 
+    test("project pages: hidden from search, unlinked, without results, each with its mockup", async ({ page }) => {
+      const slugs = lang === "de"
+        ? ["intranet-news-app", "redaktionsplan-app", "onboarding-checkliste"]
+        : ["intranet-news-app", "editorial-plan-app", "onboarding-checklist"];
+      const sitemap = await (await page.request.get("/sitemap.xml")).text();
+      expect(sitemap).not.toContain("/projects/");
+      await page.goto(home);
+      await expect(page.locator('a[href*="/projects/"]')).toHaveCount(0);
+
+      for (const slug of slugs) {
+        await page.goto(`/${lang}/projects/${slug}`);
+        await expect(page.locator("h1")).toHaveCount(1);
+        await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex, nofollow");
+        await expect(page.locator("main figure figcaption .sr-only")).not.toBeEmpty();
+        await expect(page.locator("#results-title")).toHaveCount(0);
+        await expect(page.locator('main a[href^="mailto:contact@coditu.com?subject="]')).toHaveCount(1);
+        const text = (await page.locator("body").innerText()).toLowerCase();
+        expect(text).not.toMatch(/evim/);
+        for (const colorScheme of ["light", "dark"] as const) {
+          await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+          await page.reload();
+          expect(await audit(page), `${slug} ${colorScheme}`).toEqual([]);
+        }
+      }
+      // The language switch finds the same project.
+      const other = lang === "de" ? "en" : "de";
+      await page.locator(`header a[hreflang="${other}"]`).click();
+      await expect(page).toHaveURL(new RegExp(`/${other}/projects/onboarding-`));
+    });
+
     test("compare-slider: demonstrates itself once on view, then settles back and hints at the drag", async ({ page }) => {
       // Full motion this time — this test is specifically about the self-demo
       // (tokens.md "compare-slider auto-demo" / "drag-hint"), which only runs

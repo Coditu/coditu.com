@@ -105,6 +105,9 @@ mockup of a real project (HTML/CSS, not SVG or screenshots), rebuilt with exampl
 → one line of text. A link only once the client has approved the project page. Smaller projects below
 as a list: 112 px thumbnail, name · kind, one line.
 
+Project page: `h1` + intro, a `Sheet` with area / timeframe / tools in its title block and problem and
+solution inside, the mockup, confirmed results as stat tiles, then one orange call to action.
+
 ## Feature / benefit item
 
 ```tsx

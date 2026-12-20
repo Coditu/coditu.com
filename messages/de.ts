@@ -10,6 +10,7 @@
  * `scripts/deploy-production.sh` refuses to ship while any are left.
  */
 import { NUMBERS as N } from "@/lib/numbers";
+import type { ClientResult } from "@/lib/results";
 import { CONTACT_EMAIL } from "@/lib/site-config";
 
 export type LegalLine = string | { label: string; href: string };
@@ -494,16 +495,20 @@ const de = {
         text: "Bausteine für News, Navigation, Suche, Personen und Umfragen.",
       },
       {
+        project: "news" as const,
         kind: "News-App",
         fact: "Schreiben, veröffentlichen, im Intranet sehen",
         text: "Eine App für die Redaktion, mit Entwurf, Bereich und Microsoft-Login.",
       },
       {
+        project: "editorial" as const,
         kind: "Redaktionsplan",
         fact: "Alle Kanäle einer Woche auf einen Blick",
         text: "Jeder Beitrag zeigt Bereich, Status und die zuständige Person.",
       },
     ],
+    /** Shown on a card once its project page is approved (lib/projects.ts). */
+    cardLink: "Projekt ansehen",
     moreTitle: "Weitere Projekte",
     /**
      * Real projects, public/work/thumbs/<slug>.webp. `line` says only what the
@@ -586,6 +591,107 @@ const de = {
    * `from` never names the client, e.g. „Projektleitung, eine Organisation in Deutschland“.
    */
   testimonial: null as { quote: string; from: string } | null,
+
+  /**
+   * Project pages (app/[lang]/projects/[slug]), hidden until the client approves
+   * them — see lib/projects.ts. Anonymous on purpose: no client, no real app
+   * names, departments or texts, no data from the project. What the apps do is
+   * what the blog already says about these kinds of app. `results` stays empty
+   * until there are measured, approved figures.
+   */
+  projectPages: {
+    labels: {
+      field: "Bereich",
+      time: "Zeitrahmen",
+      tools: "Werkzeuge",
+      problem: "Das Problem",
+      solution: "Die Lösung",
+      example: "Anonymisiert · Abbildungen mit Beispieldaten",
+      next: "Haben Sie einen ähnlichen Ablauf?",
+    },
+    news: {
+      slug: "intranet-news-app",
+      meta: {
+        title: "News-App für das Intranet",
+        description: "Eine kleine App, mit der eine Redaktion Intranet-News schreibt, als Entwurf speichert und veröffentlicht.",
+      },
+      title: "News schreiben und im Intranet veröffentlichen",
+      intro: "Eine kleine App, mit der eine Redaktion ihre Intranet-News selbst pflegt.",
+      field: "Interne Kommunikation",
+      time: `Erste Version in ${N.firstVersionDays} Tagen`,
+      tools: "React · Microsoft-Login · SharePoint",
+      problem:
+        "In vielen Organisationen schreibt nur die Kommunikation die Intranet-News. Beiträge kommen per E-Mail dort an. Das wird schnell zum Engpass.",
+      solution:
+        "In der App legt die Redaktion einen Beitrag an, speichert ihn als Entwurf und veröffentlicht ihn. Danach steht er oben auf der Startseite des Intranets.",
+      points: [
+        "Entwurf und Veröffentlichung sind getrennt.",
+        "Angemeldet wird mit dem Microsoft-Konto. Rechte kommen aus Ihren Gruppen.",
+        "Die Beiträge liegen in SharePoint-Listen.",
+      ],
+      results: [] as ClientResult[],
+    },
+    editorial: {
+      slug: "redaktionsplan-app",
+      meta: {
+        title: "Redaktionsplan als App",
+        description: "Eine App, die zeigt, was diese Woche auf welchem Kanal erscheint und wer daran arbeitet.",
+      },
+      title: "Ein Redaktionsplan für alle Kanäle",
+      intro: "Eine App, die zeigt, was diese Woche erscheint und wer daran arbeitet.",
+      field: "Redaktion & Kommunikation",
+      time: `Erste Version in ${N.firstVersionDays} Tagen`,
+      tools: "React · Microsoft-Login · SharePoint",
+      problem:
+        "Themen werden oft per E-Mail geplant oder in einer Excel-Datei, die gerade jemand anderes geöffnet hat. Wer den Stand wissen will, muss fragen.",
+      solution: "Der Redaktionsplan sammelt alle Themen an einem Ort: eine Woche, eine Zeile je Kanal.",
+      points: [
+        "Jeder Beitrag zeigt Bereich, Status und die zuständige Person.",
+        "Die Woche lässt sich nach Status filtern.",
+        "Angemeldet wird mit Microsoft, die Daten liegen in SharePoint.",
+      ],
+      results: [] as ClientResult[],
+    },
+    /** A prototype, not a client project: say so, and promise no client use. */
+    onboarding: {
+      slug: "onboarding-checkliste",
+      meta: {
+        title: "Onboarding-Checkliste als App",
+        description: "Ein Prototyp: eine Checkliste für jede neue Person, mit Startdatum, Team und Ansprechperson.",
+      },
+      title: "Eine Checkliste für jeden neuen Start",
+      intro: "Ein Prototyp mit Beispieldaten: Alle Beteiligten sehen, was für eine neue Person schon erledigt ist.",
+      field: "Personal & Teams",
+      time: "Prototyp",
+      tools: "React-Bausteine",
+      problem:
+        "Neue Kolleginnen und Kollegen wissen am ersten Tag oft nicht, was auf sie zukommt. Und im Team weiß niemand genau, was schon erledigt ist.",
+      solution: "Die App legt für jede neue Person eine Liste an: mit Startdatum, Team und Ansprechperson.",
+      points: [
+        "Alle Beteiligten sehen, was offen ist.",
+        "Jede Aufgabe zeigt, welches Team sie erledigt.",
+        "Niemand muss nachfragen, ob der Laptop bestellt wurde.",
+      ],
+      results: [] as ClientResult[],
+    },
+    onboardingMock: {
+      app: "Onboarding",
+      person: "Nora S.",
+      start: "Start am 2. November · Vertrieb · Ansprechperson Paul W.",
+      progress: "3 von 5 erledigt",
+      done: "Erledigt",
+      open: "Offen",
+      tasks: [
+        { title: "Laptop bestellen", team: "IT", done: true },
+        { title: "Zugänge einrichten", team: "IT", done: true },
+        { title: "Arbeitsplatz vorbereiten", team: "Vertrieb", done: true },
+        { title: "Rundgang planen", team: "Personal", done: false },
+        { title: "Erste Woche besprechen", team: "Vertrieb", done: false },
+      ],
+      summary:
+        "Beispiel: die Onboarding-Checkliste einer neuen Kollegin. Drei von fünf Aufgaben sind erledigt, jede zeigt das zuständige Team.",
+    },
+  },
 
   /** Labels for confirmed client results (components/site/client-results.tsx). */
   clientResults: {

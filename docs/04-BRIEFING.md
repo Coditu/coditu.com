@@ -61,6 +61,9 @@ its steps and the news desk mockup to the web parts service page, data and secur
 slider stays at position 2, right after the Hero, so the headline is the first thing a visitor and
 Google see.
 
+**Project pages (2026-12-20):** three, built and hidden until the client approves them. One switch per
+page in `lib/projects.ts`; rules in `02-POSITIONING.md` "Project pages".
+
 **Hero:** "Sie wählen die Bausteine. Wir bauen Ihre App." / "You pick the building blocks.
 We build your app." — replaced "Von der Mail zur App". **The hero's visual animation
 (`components/site/hero-stage/`) now matches it**: a Baukasten catalogue of building

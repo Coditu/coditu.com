@@ -410,16 +410,19 @@ const en: Messages = {
         text: "Building blocks for news, navigation, search, people and polls.",
       },
       {
+        project: "news",
         kind: "News app",
         fact: "Write, publish, see it on the intranet",
         text: "An app for the editorial team, with drafts, areas and Microsoft sign-in.",
       },
       {
+        project: "editorial",
         kind: "Editorial plan",
         fact: "Every channel of the week at a glance",
         text: "Each post shows its area, its status and who is responsible.",
       },
     ],
+    cardLink: "View project",
     moreTitle: "More projects",
     // TODO(team): see messages/de.ts — NVRMiss and Nile Atelier details to confirm.
     projects: [
@@ -482,6 +485,100 @@ const en: Messages = {
   },
 
   testimonial: null,
+
+  // See messages/de.ts "projectPages": anonymous on purpose, hidden until approved.
+  projectPages: {
+    labels: {
+      field: "Area",
+      time: "Timeframe",
+      tools: "Tools",
+      problem: "The problem",
+      solution: "The solution",
+      example: "Anonymised · pictures show sample data",
+      next: "Do you have a similar process?",
+    },
+    news: {
+      slug: "intranet-news-app",
+      meta: {
+        title: "News app for the intranet",
+        description: "A small app for an editorial team to write intranet news, save drafts and publish.",
+      },
+      title: "Write news and publish it on the intranet",
+      intro: "A small app that lets an editorial team look after its own intranet news.",
+      field: "Internal communications",
+      time: `First version in ${N.firstVersionDays} days`,
+      tools: "React · Microsoft sign-in · SharePoint",
+      problem:
+        "In many organisations only the communications team writes the intranet news. Posts reach them by email. That soon becomes a bottleneck.",
+      solution:
+        "In the app, the editorial team creates a post, saves it as a draft and publishes it. It then sits at the top of the intranet home page.",
+      points: [
+        "Saving a draft and publishing are separate steps.",
+        "People sign in with their Microsoft account. Your groups set the permissions.",
+        "The posts live in SharePoint lists.",
+      ],
+      results: [],
+    },
+    editorial: {
+      slug: "editorial-plan-app",
+      meta: {
+        title: "An editorial plan as an app",
+        description: "An app that shows what is coming out on which channel this week and who is working on it.",
+      },
+      title: "One editorial plan for every channel",
+      intro: "An app that shows what is coming out this week and who is working on it.",
+      field: "Editorial & communications",
+      time: `First version in ${N.firstVersionDays} days`,
+      tools: "React · Microsoft sign-in · SharePoint",
+      problem:
+        "Topics are often planned by email, or in an Excel file that someone else has open right now. To find out where things stand, you have to ask.",
+      solution: "The editorial plan collects every topic in one place: one week, one row per channel.",
+      points: [
+        "Each post shows its area, its status and who is responsible.",
+        "The week can be filtered by status.",
+        "People sign in with Microsoft and the data lives in SharePoint.",
+      ],
+      results: [],
+    },
+    onboarding: {
+      slug: "onboarding-checklist",
+      meta: {
+        title: "An onboarding checklist as an app",
+        description: "A prototype: a checklist for each new person, with start date, team and contact person.",
+      },
+      title: "A checklist for every new start",
+      intro: "A prototype with sample data: everyone involved sees what has already been done for a new person.",
+      field: "HR & teams",
+      time: "Prototype",
+      tools: "React building blocks",
+      problem:
+        "New colleagues often do not know what to expect on their first day. And nobody on the team knows exactly what has already been done.",
+      solution: "The app creates a list for each new person, with start date, team and contact person.",
+      points: [
+        "Everyone involved sees what is still open.",
+        "Each task shows which team takes care of it.",
+        "Nobody has to ask whether the laptop has been ordered.",
+      ],
+      results: [],
+    },
+    onboardingMock: {
+      app: "Onboarding",
+      person: "Nora S.",
+      start: "Starts on 2 November · Sales · contact person Paul W.",
+      progress: "3 of 5 done",
+      done: "Done",
+      open: "Open",
+      tasks: [
+        { title: "Order laptop", team: "IT", done: true },
+        { title: "Set up accounts", team: "IT", done: true },
+        { title: "Prepare workplace", team: "Sales", done: true },
+        { title: "Plan the tour", team: "HR", done: false },
+        { title: "Talk through week one", team: "Sales", done: false },
+      ],
+      summary:
+        "Example: a new colleague's onboarding checklist. Three of five tasks are done, and each shows the team in charge.",
+    },
+  },
 
   clientResults: {
     title: "Results",

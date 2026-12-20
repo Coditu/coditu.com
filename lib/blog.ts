@@ -5,6 +5,7 @@ import { marked } from "marked";
 
 import { getMessages, locales, otherLocale, pages, type Locale } from "@/lib/i18n";
 import { landingKeys, landingPaths } from "@/lib/landing-pages";
+import { projectPaths, visibleProjects } from "@/lib/projects";
 
 /**
  * The blog: one Markdown file per post in `content/blog/<locale>/`, front
@@ -118,7 +119,7 @@ export const blogIndexPaths = (): Partial<Record<Locale, string>> =>
  * switch. A post without a translation goes to the other blog, or its home
  * page if that language has no posts. Keyword landing pages
  * (lib/landing-pages.ts) go in the same map, by the same generic pattern as
- * the static `pages` table — every one exists in both languages, so no
+ * the static `pages` table, and so do project pages — every one exists in both languages, so no
  * fallback is needed for those.
  */
 export function switchPaths(locale: Locale): Record<string, string> {
@@ -127,8 +128,7 @@ export function switchPaths(locale: Locale): Record<string, string> {
   const map: Record<string, string> = Object.fromEntries(Object.values(pages).map((p) => [p[locale], p[other]]));
   map[blogPath(locale)] = otherBlog;
   for (const post of getPosts(locale)) map[blogPath(locale, post.slug)] = postPaths(locale, post)[other] ?? otherBlog;
-  for (const key of landingKeys) {
-    const paths = landingPaths(key);
+  for (const paths of [...landingKeys.map(landingPaths), ...visibleProjects().map(projectPaths)]) {
     map[paths[locale]] = paths[other];
   }
   return map;
