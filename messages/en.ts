@@ -1012,7 +1012,12 @@ const en: Messages = {
       sections: <LegalSection[]>[
         {
           heading: "Information according to § 5 DDG",
-          lines: ["1TO1 Consultancy & Management Services", "18 Merghany Street", "Heliopolis, Cairo, Egypt"],
+          lines: [
+            "1TO1 Consultancy & Management Services",
+            "18 Merghany Street",
+            "Heliopolis, Cairo, Egypt",
+            "Coditu is a brand of 1TO1 Consultancy & Management Services.",
+          ],
         },
         {
           heading: "Represented by",

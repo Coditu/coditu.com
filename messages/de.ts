@@ -1161,7 +1161,12 @@ const de = {
       sections: <LegalSection[]>[
         {
           heading: "Angaben gemäß § 5 DDG",
-          lines: ["1TO1 Consultancy & Management Services", "18 Merghany Street", "Heliopolis, Kairo, Ägypten"],
+          lines: [
+            "1TO1 Consultancy & Management Services",
+            "18 Merghany Street",
+            "Heliopolis, Kairo, Ägypten",
+            "Coditu ist eine Marke von 1TO1 Consultancy & Management Services.",
+          ],
         },
         {
           heading: "Vertreten durch",

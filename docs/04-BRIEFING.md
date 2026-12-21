@@ -184,6 +184,8 @@ import both text files, so all copy went to every visitor. Client components mus
   page — the homepage teaser, `PRICES`, `SHOW_PRICES`, `lib/pricing.ts` and the toggle itself are
   all gone too. See "Pricing" above and `docs/02-POSITIONING.md` "Prices" for the full policy.
   `/de/pricing` and `/en/pricing` 308-redirect to the homepage.
+- **Impressum: settled 2026-12-21.** Coditu is a brand of 1TO1 Consultancy & Management Services;
+  the team chose this wording. It appears in the Impressum and the legal notice only.
 - Native-German review of `messages/de.ts` (a real speaker, not a model), before outreach.
 - **JS budget headroom is down to ~3.8 KB** — see above. Check before adding client-side
   interactivity; raising the 172 KB gate itself needs a team decision, not a unilateral one.
