@@ -223,6 +223,10 @@ unrelated set of tests fail together:
 branch, the offer-panel branch) before it was diagnosed; all three ended up shipping
 correct code that the full matrix only intermittently could confirm end-to-end.
 
+**Run `mobile-safari` before merging, not only Chromium.** The 2026-12-21 release was held back by a
+Safari-only failure: a reduced-motion rule on `*` gave every element a transition, and nested text
+reached its new colour one level at a time. Never set `transition-duration` on `*`.
+
 **Parallel work pattern used today:** independent, non-overlapping features (SEO vs.
 offer panel) were built by background agents each in their own git worktree/branch, not
 pushed directly — reviewed and merged from the main session afterward, resolving the one

@@ -382,8 +382,14 @@
     animation-duration: 120ms !important;
     animation-iteration-count: 1 !important;
     animation-delay: 0ms !important;
-    transition-duration: 120ms !important;
     scroll-behavior: auto !important;
+  }
+
+  /* Only where there is a transition. On `*` this gives every element one (the
+     default property is `all`), and in Safari each nested element then waits for
+     its parent: a theme change took 1.5 s to reach the text. */
+  [class*="transition"] {
+    transition-duration: 120ms !important;
   }
 
   .cd-word,
