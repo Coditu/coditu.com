@@ -6,7 +6,7 @@ import { getMessages, locales, type Locale } from "@/lib/i18n";
  * on the live site, into the sitemap and search engines, and links its card on
  * the home page. Copy in messages/*.ts "projectPages".
  */
-const approved = { news: false, editorial: false, onboarding: false };
+const approved = { news: true, editorial: true, onboarding: true };
 export type ProjectKey = keyof typeof approved;
 
 export const isApproved = (key: ProjectKey) => approved[key];
