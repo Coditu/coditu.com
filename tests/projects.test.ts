@@ -26,8 +26,12 @@ describe("project pages", () => {
     }
   });
 
-  it("no page is approved yet: change this only with the client's approval", async () => {
-    expect((await load("production", "production")).approvedProjects()).toEqual([]);
+  it("every published page has a card on the home page to reach it by", async () => {
+    const { approvedProjects } = await load("production", "production");
+    for (const t of [de, en]) {
+      const linked = t.referenceSection.cards.flatMap((card) => card.project ?? []);
+      expect(linked).toEqual(expect.arrayContaining(approvedProjects()));
+    }
   });
 
   it("no unconfirmed result sits in the copy", () => {

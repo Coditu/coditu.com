@@ -2,12 +2,13 @@ import { textLink } from "@/components/ui/button";
 import { Tag } from "@/components/ui/tag";
 import { getMessages, type Locale } from "@/lib/i18n";
 import { isApproved, projectPaths } from "@/lib/projects";
+import { cn } from "@/lib/utils";
 
 import { Container } from "./container";
 import { SectionHeader } from "./section-header";
 
 /**
- * Our projects: up to three cards, the key fact before the text, then two
+ * Our projects: up to four cards, the key fact before the text, then two
  * smaller projects as a compact list. A card links to its project page only once
  * the client has approved it (lib/projects.ts). Spec: data-display.md (card, tag),
  * page-sections.md (section header).
@@ -20,7 +21,7 @@ export function Reference({ locale }: { locale: Locale }) {
     <section id={t.anchors.reference} aria-labelledby="reference-title" className="py-16 md:py-24">
       <Container>
         <SectionHeader title={r.title} intro={r.intro} headingId="reference-title" />
-        <ul className="mt-12 grid gap-4 md:grid-cols-3">
+        <ul className="mt-12 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
           {r.cards.map((card, i) => (
             <li
               key={card.kind}
@@ -33,7 +34,7 @@ export function Reference({ locale }: { locale: Locale }) {
               <h3 className="text-h3">{card.fact}</h3>
               <p className="text-[15px] leading-normal text-ink-muted">{card.text}</p>
               {card.project && isApproved(card.project) && (
-                <a href={projectPaths(card.project)[locale]} aria-label={`${r.cardLink}: ${card.kind}`} className={textLink}>
+                <a href={projectPaths(card.project)[locale]} aria-label={`${r.cardLink}: ${card.kind}`} className={cn(textLink, "mt-auto self-start")}>
                   {r.cardLink}
                 </a>
               )}

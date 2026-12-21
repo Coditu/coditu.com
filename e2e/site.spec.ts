@@ -444,19 +444,18 @@ for (const { lang, home, imprint, privacy, security } of LANGS) {
       }
     });
 
-    test("project pages: hidden from search, unlinked, without results, each with its mockup", async ({ page }) => {
+    test("project pages: linked from their cards, in the sitemap, without results, each with its mockup", async ({ page }) => {
       const slugs = lang === "de"
         ? ["intranet-news-app", "redaktionsplan-app", "onboarding-checkliste"]
         : ["intranet-news-app", "editorial-plan-app", "onboarding-checklist"];
       const sitemap = await (await page.request.get("/sitemap.xml")).text();
-      expect(sitemap).not.toContain("/projects/");
-      await page.goto(home);
-      await expect(page.locator('a[href*="/projects/"]')).toHaveCount(0);
-
       for (const slug of slugs) {
-        await page.goto(`/${lang}/projects/${slug}`);
+        expect(sitemap).toContain(`/${lang}/projects/${slug}<`);
+        await page.goto(home);
+        await page.locator(`section[aria-labelledby="reference-title"] a[href="/${lang}/projects/${slug}"]`).click();
+        await expect(page).toHaveURL(new RegExp(`/${lang}/projects/${slug}$`));
         await expect(page.locator("h1")).toHaveCount(1);
-        await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex, nofollow");
+        await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
         await expect(page.locator("main figure figcaption .sr-only")).not.toBeEmpty();
         await expect(page.locator("#results-title")).toHaveCount(0);
         await expect(page.locator('main a[href^="mailto:contact@coditu.com?subject="]')).toHaveCount(1);
@@ -505,15 +504,14 @@ for (const { lang, home, imprint, privacy, security } of LANGS) {
       await expect(section.getByText(/6\+/)).toBeVisible();
     });
 
-    test("reference: follows services, at most three cards without links, two smaller projects", async ({ page }) => {
+    test("reference: follows services, four cards, one link per project page, two smaller projects", async ({ page }) => {
       await page.goto(home);
       const section = page.locator('section[aria-labelledby="reference-title"]');
       await expect(section).toHaveId(lang === "de" ? "referenz" : "reference");
       await expect(page.locator('section[aria-labelledby="services-title"] + section')).toHaveId(/^refer/);
-      await expect(section.locator("h3 + p")).toHaveCount(3);
+      await expect(section.locator("h3 + p")).toHaveCount(4);
       await expect(section.locator("h4")).toHaveCount(2);
-      // No project page is approved by the client yet.
-      await expect(section.locator("a")).toHaveCount(0);
+      await expect(section.getByRole("link", { name: lang === "de" ? /^Projekt ansehen: / : /^View project: / })).toHaveCount(3);
       // And no testimonial without a real quote.
       await expect(page.locator("blockquote")).toHaveCount(0);
     });

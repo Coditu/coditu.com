@@ -61,7 +61,7 @@ its steps and the news desk mockup to the web parts service page, data and secur
 slider stays at position 2, right after the Hero, so the headline is the first thing a visitor and
 Google see.
 
-**Project pages (2026-12-20):** three, built and hidden until the client approves them. One switch per
+**Project pages (2026-12-20):** three, switched on by the team on 2026-12-21, each with a homepage card. One switch per
 page in `lib/projects.ts`; rules in `02-POSITIONING.md` "Project pages".
 
 **Service pages (2026-12-20):** examples, steps and a short FAQ; each page has its own text. Rules in

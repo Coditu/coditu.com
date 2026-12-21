@@ -515,6 +515,13 @@ const de = {
         fact: "Alle Kanäle einer Woche auf einen Blick",
         text: "Jeder Beitrag zeigt Bereich, Status und die zuständige Person.",
       },
+      /** Not a delivered client project: keep the word „Prototyp“. */
+      {
+        project: "onboarding" as const,
+        kind: "Onboarding · Prototyp",
+        fact: "Eine Checkliste für jede neue Person",
+        text: "Ein Prototyp mit Beispieldaten: Aufgaben, zuständiges Team und Stand.",
+      },
     ],
     /** Shown on a card once its project page is approved (lib/projects.ts). */
     cardLink: "Projekt ansehen",

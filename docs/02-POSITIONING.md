@@ -119,7 +119,8 @@ Revised 2026-12-20: shorter, with proof early.
 | "Ein Intranet, Woche für Woche gebaut": title block, all four numbers, what we built, drawing | web parts service page |
 | Security: four points and the drawing | the security page |
 
-**Project cards have no links** until the client approves their project page (below).
+**A project card links to its page** once that page is published (below). The onboarding card says
+"Prototyp": it is not a delivered client project.
 
 ## Service pages
 
@@ -136,6 +137,7 @@ One template (`app/[lang]/projects/[slug]/page.tsx`): factual title, area / time
 problem, solution with a coded mockup, results, call to action. Three pages: news app, editorial
 plan, onboarding checklist (described as a prototype).
 
+- **Published by the team on 2026-12-21**, all three.
 - **Hidden until approved.** `lib/projects.ts` → `approved` is the one switch per page. While it is
   `false` the page exists only in `next dev` and on previews, is `noindex`, unlinked and not in the
   sitemap; every other build leaves it out. Set to `true`, it goes live, into the sitemap, and its

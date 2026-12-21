@@ -430,6 +430,12 @@ const en: Messages = {
         fact: "Every channel of the week at a glance",
         text: "Each post shows its area, its status and who is responsible.",
       },
+      {
+        project: "onboarding",
+        kind: "Onboarding · prototype",
+        fact: "A checklist for every new person",
+        text: "A prototype with sample data: tasks, the team in charge and progress.",
+      },
     ],
     cardLink: "View project",
     moreTitle: "More projects",
